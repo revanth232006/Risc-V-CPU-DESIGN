@@ -14,4 +14,3 @@ Verilog and C code for the e-Yantra 2026–27 Logic Quest competition on a Cyclo
 - `Task_1/` – Frequency scaling, PWM, and single-cycle RV32I CPU (`t1_riscv_cpu`).
 - `Task_2/` – SPI Mode 0 master (`t2a_spi`) and 5-stage pipelined RV32I CPU (`pl_riscv_cpu`).
 - `Task_3/` – C decryption and path-planning code (`Task_3A`) and full CPU simulation (`Task_3B`).
-- `docs/images/` – Diagrams used in documentation.
