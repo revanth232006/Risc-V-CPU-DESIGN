@@ -1,0 +1,1016 @@
+
+.temp.file.elf:     file format elf32-littleriscv
+
+SYMBOL TABLE:
+00000000 l    d  .init	00000000 .init
+00000058 l    d  .text	00000000 .text
+02000000 l    d  .data	00000000 .data
+02000000 l    d  .bss	00000000 .bss
+02000000 l    d  .stack	00000000 .stack
+00000000 l    d  .riscv.attributes	00000000 .riscv.attributes
+00000000 l    d  .comment	00000000 .comment
+00000000 l    d  .debug_aranges	00000000 .debug_aranges
+00000000 l    d  .debug_info	00000000 .debug_info
+00000000 l    d  .debug_abbrev	00000000 .debug_abbrev
+00000000 l    d  .debug_line	00000000 .debug_line
+00000000 l    d  .debug_str	00000000 .debug_str
+00000000 l    d  .debug_loc	00000000 .debug_loc
+00000000 l    d  .debug_ranges	00000000 .debug_ranges
+00000000 l    d  .debug_frame	00000000 .debug_frame
+00000000 l    d  .debug_macro	00000000 .debug_macro
+00000000 l    df *ABS*	00000000 tls.c
+00000000 l    df *ABS*	00000000 
+00000293 l       .debug_info	00000000 
+00000293 l       .debug_info	00000000 
+00000293 l       .debug_info	00000000 
+00000293 l       .debug_info	00000000 
+00000293 l       .debug_info	00000000 
+00000293 l       .debug_info	00000000 
+00000293 l       .debug_info	00000000 
+00000293 l       .debug_info	00000000 
+00000293 l       .debug_info	00000000 
+00000293 l       .debug_info	00000000 
+00000293 l       .debug_info	00000000 
+00000293 l       .debug_info	00000000 
+00000293 l       .debug_info	00000000 
+00000293 l       .debug_info	00000000 
+00000293 l       .debug_info	00000000 
+00000293 l       .debug_info	00000000 
+00000293 l       .debug_info	00000000 
+00000293 l       .debug_info	00000000 
+00000293 l       .debug_info	00000000 
+00000293 l       .debug_info	00000000 
+00000293 l       .debug_info	00000000 
+00000293 l       .debug_info	00000000 
+00000293 l       .debug_info	00000000 
+00000293 l       .debug_info	00000000 
+00000000 g       *ABS*	00000000 __data_size
+02000800 g       .data	00000000 __global_pointer$
+02000000 g       .bss	00000000 __tls_base
+00001000 g       *ABS*	00000000 __flash_size
+000000b8 g       *ABS*	00000000 __stack_size
+00000000 g       *ABS*	00000000 __bss_size
+00000afc g     F .text	00000024 memcpy
+02000000 g       .bss	00000000 __bss_end
+00000000 g       *ABS*	00000000 __tbss_size
+00000af4 g     F .text	00000008 _set_tls
+00000000 g     F .init	00000000 _start
+02000000 g       *ABS*	00000000 __ram
+02000000 g       .bss	00000000 __data_end
+00000b3c g       .text	00000000 __text_end
+02000000 g       .bss	00000000 __bss_start
+00000b20 g     F .text	0000001c memset
+00000058 g     F .text	00000a9c main
+00000200 g       *ABS*	00000000 __ram_size
+02000200 g       .init	00000000 __stack
+00000000 g     F *ABS*	00000000 vfscanf
+00000b40 g       *ABS*	00000000 __data_source
+00000000 g       *ABS*	00000000 __flash
+02000000 g       .data	00000000 __data_start
+00000000 g     F *ABS*	00000000 vfprintf
+00000293  w      .debug_info	00000000 .hidden Path_Planner_Dec.c.ffbb1235
+
+
+
+Disassembly of section .init:
+
+00000000 <_start>:
+   0:	    02000117          	auipc	x2,0x2000
+   4:	    20010113          	addi	x2,x2,512 # 2000200 <__stack>
+   8:	    02000197          	auipc	x3,0x2000
+   c:	    7f818193          	addi	x3,x3,2040 # 2000800 <__global_pointer$>
+  10:	    02000517          	auipc	x10,0x2000
+  14:	    ff050513          	addi	x10,x10,-16 # 2000000 <__bss_end>
+  18:	    00001597          	auipc	x11,0x1
+  1c:	    b2858593          	addi	x11,x11,-1240 # b40 <__data_source>
+  20:	    00000613          	addi	x12,x0,0
+  24:	    2d9000ef          	jal	x1,afc <memcpy>
+  28:	    02000517          	auipc	x10,0x2000
+  2c:	    fd850513          	addi	x10,x10,-40 # 2000000 <__bss_end>
+  30:	    00000593          	addi	x11,x0,0
+  34:	    00000613          	addi	x12,x0,0
+  38:	    2e9000ef          	jal	x1,b20 <memset>
+  3c:	    02000517          	auipc	x10,0x2000
+  40:	    fc450513          	addi	x10,x10,-60 # 2000000 <__bss_end>
+  44:	    2b1000ef          	jal	x1,af4 <_set_tls>
+  48:	    00000513          	addi	x10,x0,0
+  4c:	    00000593          	addi	x11,x0,0
+  50:	    008000ef          	jal	x1,58 <main>
+  54:	/-- 0000006f          	jal	x0,54 <_start+0x54>
+
+Disassembly of section .text:
+
+00000058 <main>:
+     ###         #define CPU_DONE            (* (volatile uint8_t  * ) 0x0200001c)
+     ### 
+     ###     #endif
+     ### 
+     ###     // read once here: for the next run, the program may write IS_ENCRYPTED = 0
+     ###     uint8_t is_encrypted = IS_ENCRYPTED;
+  58:	                                                                020007b7          	lui	x15,0x2000
+  5c:	                                                                0087c303          	lbu	x6,8(x15) # 2000008 <__bss_end+0x8>
+     ###     // array to store the planned path
+     ###     uint8_t path_planned[40];
+     ###     // index to keep track of the path_planned array
+     ###     uint8_t idx = 0;
+     ### 
+     ###     uint8_t start_point = CURRENT_NODE;   // where the bot is
+  60:	                                                                00d7c703          	lbu	x14,13(x15)
+     ### int main(int argc, char const *argv[]) {
+  64:	                                                                fd010113          	addi	x2,x2,-48
+     ###     uint8_t is_encrypted = IS_ENCRYPTED;
+  68:	                                                                0ff37313          	andi	x6,x6,255
+     ### 
+     ###     // ############# Add your code here #############
+     ### 
+     ###     uint32_t d_hi = 0, d_lo = 0;       /* the decrypted block; stays 0 for a plain move */
+     ### 
+     ###     if (is_encrypted) {
+  6c:	                                    /-------------------------- 3a030263          	beq	x6,x0,410 <Path_Planner_Dec.c.ffbb1235+0x17d>
+     ###         Block d = decrypt(ENCRYPTED_HI, ENCRYPTED_LO);
+  70:	                                    |                           0007a583          	lw	x11,0(x15)
+     ###     uint32_t key_hi = PRESENT_KEY_HI, key_mid = PRESENT_KEY_MID;
+  74:	                                    |                           e5f60837          	lui	x16,0xe5f60
+     ###         Block d = decrypt(ENCRYPTED_HI, ENCRYPTED_LO);
+  78:	                                    |                           0047a603          	lw	x12,4(x15)
+     ###     uint32_t key_hi = PRESENT_KEY_HI, key_mid = PRESENT_KEY_MID;
+  7c:	                                    |                           a1b2c537          	lui	x10,0xa1b2c
+     ###     uint16_t key_lo = PRESENT_KEY_LO;    /* 16 bits: a store keeps only bits 15..0 */
+  80:	                                    |                           000037b7          	lui	x15,0x3
+     ###         key_hi  = SET_DIGIT(new_hi, 28, SBOX(new_hi >> 28));
+  84:	                                    |                           21749e37          	lui	x28,0x21749
+  88:	                                    |                           da09beb7          	lui	x29,0xda09b
+     ###     for (round = 1; round <= 31; round++) {
+  8c:	                                    |                           00100893          	addi	x17,x0,1
+     ###     uint32_t key_hi = PRESENT_KEY_HI, key_mid = PRESENT_KEY_MID;
+  90:	                                    |                           71880813          	addi	x16,x16,1816 # e5f60718 <__global_pointer$+0xe3f5ff18>
+     ###     uint16_t key_lo = PRESENT_KEY_LO;    /* 16 bits: a store keeps only bits 15..0 */
+  94:	                                    |                           93a78793          	addi	x15,x15,-1734 # 293a <__flash_size+0x193a>
+     ###     uint32_t key_hi = PRESENT_KEY_HI, key_mid = PRESENT_KEY_MID;
+  98:	                                    |                           3d450513          	addi	x10,x10,980 # a1b2c3d4 <__global_pointer$+0x9fb2bbd4>
+     ###         key_hi  = SET_DIGIT(new_hi, 28, SBOX(new_hi >> 28));
+  9c:	                                    |                           fe3e0e13          	addi	x28,x28,-29 # 21748fe3 <__global_pointer$+0x1f7487e3>
+  a0:	                                    |                           65ce8e93          	addi	x29,x29,1628 # da09b65c <__global_pointer$+0xd809ae5c>
+     ###     for (round = 1; round <= 31; round++) {
+  a4:	                                    |                           02000f93          	addi	x31,x0,32
+     ###         new_hi  = (key_hi >> 19) | ((uint32_t) key_lo << 13) | (key_mid << 29);  /* bits 79..48 */
+  a8:	                                    |                    /----> 01d81713          	slli	x14,x16,0x1d
+  ac:	                                    |                    |      01355693          	srli	x13,x10,0x13
+  b0:	                                    |                    |      00e6e6b3          	or	x13,x13,x14
+  b4:	                                    |                    |      00d79793          	slli	x15,x15,0xd
+  b8:	                                    |                    |      00f6e6b3          	or	x13,x13,x15
+     ###         key_lo  = key_mid >> 3;                                                   /* bits 15..0  */
+  bc:	                                    |                    |      00385793          	srli	x15,x16,0x3
+  c0:	                                    |                    |      01079793          	slli	x15,x15,0x10
+     ###         key_mid = (key_mid >> 19) | (key_hi << 13);                               /* bits 47..16 */
+  c4:	                                    |                    |      01385813          	srli	x16,x16,0x13
+  c8:	                                    |                    |      00d51513          	slli	x10,x10,0xd
+     ###         key_lo  = key_mid >> 3;                                                   /* bits 15..0  */
+  cc:	                                    |                    |      0107d793          	srli	x15,x15,0x10
+     ###         key_mid = (key_mid >> 19) | (key_hi << 13);                               /* bits 47..16 */
+  d0:	                                    |                    |      01056833          	or	x16,x10,x16
+     ###         key_hi  = SET_DIGIT(new_hi, 28, SBOX(new_hi >> 28));
+  d4:	                                    |                    |      01c6df13          	srli	x30,x13,0x1c
+  d8:	                                    |                    |      000e0713          	addi	x14,x28,0
+  dc:	                                    |                    |  /-- 0006c463          	blt	x13,x0,e4 <__stack_size+0x2c>
+  e0:	                                    |                    |  |   000e8713          	addi	x14,x29,0
+  e4:	                                    |                    |  \-> 002f1513          	slli	x10,x30,0x2
+  e8:	                                    |                    |      01c57513          	andi	x10,x10,28
+  ec:	                                    |                    |      00a75533          	srl	x10,x14,x10
+     ###         key_mid ^= round >> 1;               /* step bits 4..1 go to register bits 19..16 */
+  f0:	                                    |                    |      0018d713          	srli	x14,x17,0x1
+  f4:	                                    |                    |      01074833          	xor	x16,x14,x16
+     ###         key_lo  ^= (round & 1u) << 15;       /* step bit 0 goes to register bit 15        */
+  f8:	                                    |                    |      00f89713          	slli	x14,x17,0xf
+     ###         key_hi  = SET_DIGIT(new_hi, 28, SBOX(new_hi >> 28));
+  fc:	                                    |                    |      01e54533          	xor	x10,x10,x30
+     ###         key_lo  ^= (round & 1u) << 15;       /* step bit 0 goes to register bit 15        */
+ 100:	                                    |                    |      00e7c7b3          	xor	x15,x15,x14
+     ###         key_hi  = SET_DIGIT(new_hi, 28, SBOX(new_hi >> 28));
+ 104:	                                    |                    |      01c51513          	slli	x10,x10,0x1c
+     ###         key_lo  ^= (round & 1u) << 15;       /* step bit 0 goes to register bit 15        */
+ 108:	                                    |                    |      01079793          	slli	x15,x15,0x10
+     ###     for (round = 1; round <= 31; round++) {
+ 10c:	                                    |                    |      00188893          	addi	x17,x17,1
+     ###         key_hi  = SET_DIGIT(new_hi, 28, SBOX(new_hi >> 28));
+ 110:	                                    |                    |      00d54533          	xor	x10,x10,x13
+     ###         key_lo  ^= (round & 1u) << 15;       /* step bit 0 goes to register bit 15        */
+ 114:	                                    |                    |      0107d793          	srli	x15,x15,0x10
+     ###     for (round = 1; round <= 31; round++) {
+ 118:	                                    |                    \----- f9f898e3          	bne	x17,x31,a8 <main+0x50>
+     ###             o_lo = (o_lo << 4) | SBOX_INV(digit);
+ 11c:	                                    |                           a9703eb7          	lui	x29,0xa9703
+ 120:	                                    |                           d21c9f37          	lui	x30,0xd21c9
+     ###     s_hi = c_hi ^ key_hi;
+ 124:	                                    |                           00a5c5b3          	xor	x11,x11,x10
+     ###     s_lo = c_lo ^ key_mid;
+ 128:	                                    |                           01064633          	xor	x12,x12,x16
+ 12c:	                                    |                           01f00893          	addi	x17,x0,31
+     ###             o_lo = (o_lo << 4) | SBOX_INV(digit);
+ 130:	                                    |                           64be8e93          	addi	x29,x29,1611 # a970364b <__global_pointer$+0xa7702e4b>
+ 134:	                                    |                           fe5f0f13          	addi	x30,x30,-27 # d21c8fe5 <__global_pointer$+0xd01c87e5>
+     ###         i = 16;
+ 138:	                                    |                 /-------> 01000293          	addi	x5,x0,16
+     ###         o_lo = 0;
+ 13c:	                                    |                 |         00000f93          	addi	x31,x0,0
+     ###         o_hi = 0;
+ 140:	                                    |                 |         00000e13          	addi	x28,x0,0
+     ###             i--;                                      /* digit i: 15, 14, ..., 0 */
+ 144:	                                    |                 |  /----> 00028693          	addi	x13,x5,0
+ 148:	                                    |                 |  |      00f68693          	addi	x13,x13,15
+ 14c:	                                    |                 |  |      fff28293          	addi	x5,x5,-1
+     ###             digit = BIT(s_lo, i) | (BIT(s_lo, i + 16) << 1) | (BIT(s_hi, i) << 2) | (BIT(s_hi, i + 16) << 3);
+ 150:	                                    |                 |  |      00d65733          	srl	x14,x12,x13
+ 154:	                                    |                 |  |      0055d3b3          	srl	x7,x11,x5
+ 158:	                                    |                 |  |      00171713          	slli	x14,x14,0x1
+ 15c:	                                    |                 |  |      00239393          	slli	x7,x7,0x2
+ 160:	                                    |                 |  |      0043f393          	andi	x7,x7,4
+ 164:	                                    |                 |  |      00277713          	andi	x14,x14,2
+ 168:	                                    |                 |  |      00776733          	or	x14,x14,x7
+ 16c:	                                    |                 |  |      00d5d6b3          	srl	x13,x11,x13
+ 170:	                                    |                 |  |      005653b3          	srl	x7,x12,x5
+ 174:	                                    |                 |  |      0013f393          	andi	x7,x7,1
+ 178:	                                    |                 |  |      00369693          	slli	x13,x13,0x3
+ 17c:	                                    |                 |  |      00776733          	or	x14,x14,x7
+ 180:	                                    |                 |  |      0086f693          	andi	x13,x13,8
+     ###             o_hi = (o_hi << 4) | (o_lo >> 28);
+ 184:	                                    |                 |  |      01cfd393          	srli	x7,x31,0x1c
+ 188:	                                    |                 |  |      004e1e13          	slli	x28,x28,0x4
+ 18c:	                                    |                 |  |      01c3ee33          	or	x28,x7,x28
+     ###             digit = BIT(s_lo, i) | (BIT(s_lo, i + 16) << 1) | (BIT(s_hi, i) << 2) | (BIT(s_hi, i + 16) << 3);
+ 190:	                                    |                 |  |      00d76733          	or	x14,x14,x13
+     ###             o_lo = (o_lo << 4) | SBOX_INV(digit);
+ 194:	                                    |                 |  |      004f9f93          	slli	x31,x31,0x4
+ 198:	                                    |                 |  |      000e8393          	addi	x7,x29,0
+ 19c:	                                    |                 |  |  /-- 00069463          	bne	x13,x0,1a4 <__stack_size+0xec>
+ 1a0:	                                    |                 |  |  |   000f0393          	addi	x7,x30,0
+ 1a4:	                                    |                 |  |  \-> 00271713          	slli	x14,x14,0x2
+ 1a8:	                                    |                 |  |      01c77713          	andi	x14,x14,28
+ 1ac:	                                    |                 |  |      00e3d3b3          	srl	x7,x7,x14
+ 1b0:	                                    |                 |  |      00f3f393          	andi	x7,x7,15
+ 1b4:	                                    |                 |  |      01f3efb3          	or	x31,x7,x31
+     ###         } while (i != 0);
+ 1b8:	                                    |                 |  \----- f80296e3          	bne	x5,x0,144 <__stack_size+0x8c>
+     ###         key_mid ^= round >> 1;
+ 1bc:	                                    |                 |         0018d713          	srli	x14,x17,0x1
+ 1c0:	                                    |                 |         01074833          	xor	x16,x14,x16
+     ###         key_lo  ^= (round & 1u) << 15;
+ 1c4:	                                    |                 |         00f89713          	slli	x14,x17,0xf
+ 1c8:	                                    |                 |         00e7c7b3          	xor	x15,x15,x14
+ 1cc:	                                    |                 |         01079793          	slli	x15,x15,0x10
+ 1d0:	                                    |                 |         0107d793          	srli	x15,x15,0x10
+     ###         key_hi   = SET_DIGIT(key_hi, 28, SBOX_INV(key_hi >> 28));
+ 1d4:	                                    |                 |         01c55613          	srli	x12,x10,0x1c
+ 1d8:	                                    |                 |         000e8693          	addi	x13,x29,0
+ 1dc:	                                    |                 |     /-- 00054463          	blt	x10,x0,1e4 <__stack_size+0x12c>
+ 1e0:	                                    |                 |     |   000f0693          	addi	x13,x30,0
+ 1e4:	                                    |                 |     \-> 00261713          	slli	x14,x12,0x2
+ 1e8:	                                    |                 |         01c77713          	andi	x14,x14,28
+ 1ec:	                                    |                 |         00e6d6b3          	srl	x13,x13,x14
+ 1f0:	                                    |                 |         00c6c6b3          	xor	x13,x13,x12
+ 1f4:	                                    |                 |         01c69693          	slli	x13,x13,0x1c
+ 1f8:	                                    |                 |         00a6c6b3          	xor	x13,x13,x10
+     ###         new_hi   = (key_hi << 19) | (key_mid >> 13);                       /* rotate left by 19 */
+ 1fc:	                                    |                 |         00d85713          	srli	x14,x16,0xd
+     ###         key_mid  = (key_mid << 19) | ((uint32_t) key_lo << 3) | (key_hi >> 29);
+ 200:	                                    |                 |         00379793          	slli	x15,x15,0x3
+ 204:	                                    |                 |         01381813          	slli	x16,x16,0x13
+ 208:	                                    |                 |         00f86833          	or	x16,x16,x15
+ 20c:	                                    |                 |         01d6d793          	srli	x15,x13,0x1d
+ 210:	                                    |                 |         0107e833          	or	x16,x15,x16
+     ###         new_hi   = (key_hi << 19) | (key_mid >> 13);                       /* rotate left by 19 */
+ 214:	                                    |                 |         01369513          	slli	x10,x13,0x13
+     ###         key_lo   = key_hi >> 13;
+ 218:	                                    |                 |         00d6d793          	srli	x15,x13,0xd
+     ###         new_hi   = (key_hi << 19) | (key_mid >> 13);                       /* rotate left by 19 */
+ 21c:	                                    |                 |         00e56533          	or	x10,x10,x14
+     ###         key_lo   = key_hi >> 13;
+ 220:	                                    |                 |         01079793          	slli	x15,x15,0x10
+     ###     for (round = 31; round >= 1; round--) {
+ 224:	                                    |                 |         fff88893          	addi	x17,x17,-1
+     ###         key_lo   = key_hi >> 13;
+ 228:	                                    |                 |         0107d793          	srli	x15,x15,0x10
+     ###         s_hi = o_hi ^ key_hi;
+ 22c:	                                    |                 |         00ae45b3          	xor	x11,x28,x10
+     ###         s_lo = o_lo ^ key_mid;
+ 230:	                                    |                 |         010fc633          	xor	x12,x31,x16
+     ###     for (round = 31; round >= 1; round--) {
+ 234:	                                    |                 \-------- f00892e3          	bne	x17,x0,138 <__stack_size+0x80>
+     ###         d_hi = d.hi;                   /* block bytes 0..3: done flag, message[0..2]          */
+     ###         d_lo = d.lo;                   /* block bytes 4..7: message[3..4], next pick-up, drop */
+     ###         end_point = d_lo & 0xFF;       /* byte 7: the drop node */
+ 238:	                                    |                           0ff67793          	andi	x15,x12,255
+     ###         end_point = NEXT_NODE;
+     ###     }
+     ### 
+     ###     /* CURRENT_NODE is read again: keeping start_point would tie up a register through decryption */
+     ###     (void) start_point;
+     ###     idx = plan(CURRENT_NODE, end_point, path_planned);
+ 23c:	                                    |        /----------------> 02000737          	lui	x14,0x2000
+ 240:	                                    |        |                  00d74703          	lbu	x14,13(x14) # 200000d <__bss_end+0xd>
+     ###     for (piece = 0; piece <= 8; piece++) {
+ 244:	                                    |        |                  00000693          	addi	x13,x0,0
+     ###     path[SLOT_GOAL]  = goal;
+ 248:	                                    |        |                  00f10a23          	sb	x15,20(x2)
+     ###     path[SLOT_START] = start;
+ 24c:	                                    |        |                  00e108a3          	sb	x14,17(x2)
+     ###         u = (piece <= 4) ? path[SLOT_START] : LINE_END(piece - 5);
+ 250:	                                    |        |                  00400813          	addi	x16,x0,4
+     ###         v = (piece >= 1 && piece <= 4) ? LINE_END(piece - 1) : path[SLOT_GOAL];
+ 254:	                                    |        |                  00300893          	addi	x17,x0,3
+     ###     for (piece = 0; piece <= 8; piece++) {
+ 258:	                                    |        |                  00900513          	addi	x10,x0,9
+     ###         u = (piece <= 4) ? path[SLOT_START] : LINE_END(piece - 5);
+ 25c:	                                    |        |  /--------/----X 1cd86463          	bltu	x16,x13,424 <Path_Planner_Dec.c.ffbb1235+0x191>
+ 260:	                                    |        |  |        |      01114e03          	lbu	x28,17(x2)
+     ###         v = (piece >= 1 && piece <= 4) ? LINE_END(piece - 1) : path[SLOT_GOAL];
+ 264:	                                    |     /--|--|--------|----> fff68713          	addi	x14,x13,-1
+ 268:	                                    |  /--|--|--|--------|----- 1ee8e863          	bltu	x17,x14,458 <Path_Planner_Dec.c.ffbb1235+0x1c5>
+ 26c:	                                    |  |  |  |  |        |      00177793          	andi	x15,x14,1
+ 270:	                                    |  |  |  |  |        |      00400e93          	addi	x29,x0,4
+ 274:	                                    |  |  |  |  |        |  /-- 00079463          	bne	x15,x0,27c <__ram_size+0x7c>
+ 278:	                                    |  |  |  |  |        |  |   00100e93          	addi	x29,x0,1
+ 27c:	                                    |  |  |  |  |        |  \-> 00277713          	andi	x14,x14,2
+ 280:	                                    |  |  |  |  |        |  /-- 00070463          	beq	x14,x0,288 <__ram_size+0x88>
+ 284:	                                    |  |  |  |  |        |  |   01e00713          	addi	x14,x0,30
+ 288:	                                    |  |  |  |  |        |  \-> ffc68f13          	addi	x30,x13,-4
+ 28c:	                                    |  |  |  |  |        |      001f3f13          	sltiu	x30,x30,1
+ 290:	                                    |  |  |  |  |        |      01df0f33          	add	x30,x30,x29
+ 294:	                                    |  |  |  |  |        |      00ef0f33          	add	x30,x30,x14
+     ###         x = NOT_LOOKED_UP(u, 62);
+ 298:	                                    |  |  |  |  |  /-----|----> 41c00eb3          	sub	x29,x0,x28
+     ###         y = NOT_LOOKED_UP(v, 63);
+ 29c:	                                    |  |  |  |  |  |     |      41e00733          	sub	x14,x0,x30
+ 2a0:	                                    |  |  |  |  |  |     |      00c71713          	slli	x14,x14,0xc
+     ###         x = NOT_LOOKED_UP(u, 62);
+ 2a4:	                                    |  |  |  |  |  |     |      00ce9e93          	slli	x29,x29,0xc
+ 2a8:	                                    |  |  |  |  |  |     |      006e1e13          	slli	x28,x28,0x6
+     ###         y = NOT_LOOKED_UP(v, 63);
+ 2ac:	                                    |  |  |  |  |  |     |      006f1f13          	slli	x30,x30,0x6
+     ###         x = NOT_LOOKED_UP(u, 62);
+ 2b0:	                                    |  |  |  |  |  |     |      01ceeeb3          	or	x29,x29,x28
+     ###         y = NOT_LOOKED_UP(v, 63);
+ 2b4:	                                    |  |  |  |  |  |     |      01e76f33          	or	x30,x14,x30
+     ###         x = NOT_LOOKED_UP(u, 62);
+ 2b8:	                                    |  |  |  |  |  |     |      03eeee93          	ori	x29,x29,62
+     ###         y = NOT_LOOKED_UP(v, 63);
+ 2bc:	                                    |  |  |  |  |  |     |      03ff6713          	ori	x14,x30,63
+     ###         while (NODE_OF(x) != NODE_OF(y)) {
+ 2c0:	                                 /--|--|--|--|--|--|-----|----> 00eecfb3          	xor	x31,x29,x14
+ 2c4:	                                 |  |  |  |  |  |  |     |      03ffff93          	andi	x31,x31,63
+     ###             if (DEPTH_OF(x) < DEPTH_OF(y)) {      /* keep the deeper end in x ... */
+ 2c8:	                                 |  |  |  |  |  |  |     |      00ced793          	srli	x15,x29,0xc
+     ###         while (NODE_OF(x) != NODE_OF(y)) {
+ 2cc:	                                 |  |  |  |  |  |  |  /--|----- 180f9a63          	bne	x31,x0,460 <Path_Planner_Dec.c.ffbb1235+0x1cd>
+     ###         path[piece] = DEPTH_OF(x);
+ 2d0:	                                 |  |  |  |  |  |  |  |  |      00810713          	addi	x14,x2,8
+ 2d4:	                                 |  |  |  |  |  |  |  |  |      00d70733          	add	x14,x14,x13
+ 2d8:	                                 |  |  |  |  |  |  |  |  |      00f70023          	sb	x15,0(x14)
+     ###     for (piece = 0; piece <= 8; piece++) {
+ 2dc:	                                 |  |  |  |  |  |  |  |  |      00168693          	addi	x13,x13,1
+ 2e0:	                                 |  |  |  |  |  |  |  |  \----- f6a69ee3          	bne	x13,x10,25c <__ram_size+0x5c>
+     ###     best_score = SCORE_BASE - TWICE(path[0]);
+ 2e4:	                                 |  |  |  |  |  |  |  |         00814803          	lbu	x16,8(x2)
+     ###     for (route = 1; route <= 4; route++) {
+ 2e8:	                                 |  |  |  |  |  |  |  |         00100513          	addi	x10,x0,1
+     ###         score = SCORE_BASE + LINE_PART(route) - TWICE(path[route] + path[5 + ((route - 1) ^ 1)]);
+ 2ec:	                                 |  |  |  |  |  |  |  |         25400713          	addi	x14,x0,596
+     ###     best_score = SCORE_BASE - TWICE(path[0]);
+ 2f0:	                                 |  |  |  |  |  |  |  |         00181793          	slli	x15,x16,0x1
+ 2f4:	                                 |  |  |  |  |  |  |  |         20000813          	addi	x16,x0,512
+ 2f8:	                                 |  |  |  |  |  |  |  |         40f80833          	sub	x16,x16,x15
+     ###     for (route = 1; route <= 4; route++) {
+ 2fc:	                                 |  |  |  |  |  |  |  |         00500893          	addi	x17,x0,5
+     ###     best_route = 0;
+ 300:	                                 |  |  |  |  |  |  |  |         00000793          	addi	x15,x0,0
+     ###         score = SCORE_BASE + LINE_PART(route) - TWICE(path[route] + path[5 + ((route - 1) ^ 1)]);
+ 304:	                                 |  |  |  |  |  |  |  |         00200e13          	addi	x28,x0,2
+ 308:	                        /--------|--|--|--|--|--|--|--|-------> fff50693          	addi	x13,x10,-1
+ 30c:	                        |        |  |  |  |  |  |  |  |         03010e93          	addi	x29,x2,48
+ 310:	                        |        |  |  |  |  |  |  |  |         0016c693          	xori	x13,x13,1
+ 314:	                        |        |  |  |  |  |  |  |  |         00de86b3          	add	x13,x29,x13
+ 318:	                        |        |  |  |  |  |  |  |  |         00810e93          	addi	x29,x2,8
+ 31c:	                        |        |  |  |  |  |  |  |  |         00ae8eb3          	add	x29,x29,x10
+ 320:	                        |        |  |  |  |  |  |  |  |         fdd6c683          	lbu	x13,-35(x13)
+ 324:	                        |        |  |  |  |  |  |  |  |         000ece83          	lbu	x29,0(x29)
+ 328:	                        |        |  |  |  |  |  |  |  |         01d686b3          	add	x13,x13,x29
+ 32c:	                        |        |  |  |  |  |  |  |  |         00169693          	slli	x13,x13,0x1
+ 330:	                        |        |  |  |  |  |  |  |  |         40d70733          	sub	x14,x14,x13
+     ###         if (score < best_score) {         /* a tie keeps the lower route: the tree path wins ties */
+ 334:	                        |        |  |  |  |  |  |  |  |     /-- 01077663          	bgeu	x14,x16,340 <Path_Planner_Dec.c.ffbb1235+0xad>
+ 338:	                        |        |  |  |  |  |  |  |  |     |   00050793          	addi	x15,x10,0
+ 33c:	                        |        |  |  |  |  |  |  |  |     |   00070813          	addi	x16,x14,0
+     ###     for (route = 1; route <= 4; route++) {
+ 340:	                        |        |  |  |  |  |  |  |  |     \-> 00150513          	addi	x10,x10,1
+ 344:	                        |  /-----|--|--|--|--|--|--|--|-------- 31151263          	bne	x10,x17,648 <Path_Planner_Dec.c.ffbb1235+0x3b5>
+     ###     u = path[SLOT_START];
+ 348:	                        |  |     |  |  |  |  |  |  |  |         01114803          	lbu	x16,17(x2)
+     ###     v = (best_route == 0) ? path[SLOT_GOAL] : LINE_END(best_route - 1);
+ 34c:	                        |  |     |  |  |  |  |  |  |  |         01414683          	lbu	x13,20(x2)
+ 350:	                        |  |     |  |  |  |  |  |  |  |  /----- 02078a63          	beq	x15,x0,384 <Path_Planner_Dec.c.ffbb1235+0xf1>
+ 354:	                        |  |     |  |  |  |  |  |  |  |  |      fff78693          	addi	x13,x15,-1
+ 358:	                        |  |     |  |  |  |  |  |  |  |  |      0016f893          	andi	x17,x13,1
+ 35c:	                        |  |     |  |  |  |  |  |  |  |  |      00400713          	addi	x14,x0,4
+ 360:	                        |  |     |  |  |  |  |  |  |  |  |  /-- 00089463          	bne	x17,x0,368 <Path_Planner_Dec.c.ffbb1235+0xd5>
+ 364:	                        |  |     |  |  |  |  |  |  |  |  |  |   00100713          	addi	x14,x0,1
+ 368:	                        |  |     |  |  |  |  |  |  |  |  |  \-> 0026f693          	andi	x13,x13,2
+ 36c:	                        |  |     |  |  |  |  |  |  |  |  |  /-- 00068463          	beq	x13,x0,374 <Path_Planner_Dec.c.ffbb1235+0xe1>
+ 370:	                        |  |     |  |  |  |  |  |  |  |  |  |   01e00693          	addi	x13,x0,30
+ 374:	                        |  |     |  |  |  |  |  |  |  |  |  \-> ffc78793          	addi	x15,x15,-4
+ 378:	                        |  |     |  |  |  |  |  |  |  |  |      0017b793          	sltiu	x15,x15,1
+ 37c:	                        |  |     |  |  |  |  |  |  |  |  |      00e787b3          	add	x15,x15,x14
+ 380:	                        |  |     |  |  |  |  |  |  |  |  |      00d786b3          	add	x13,x15,x13
+     ###         u = OTHER_END(v);                             /* cross the left-out line */
+ 384:	                        |  |     |  |  |  |  |  |  |  |  \----> 01d00e13          	addi	x28,x0,29
+     ###         back = (v == path[SLOT_GOAL]) ? 12 : 11;
+ 388:	/-----------------------|--|-----|--|--|--|--|--|--|--|-------> 01414783          	lbu	x15,20(x2)
+ 38c:	|                       |  |     |  |  |  |  |  |  |  |         00c00893          	addi	x17,x0,12
+ 390:	|                       |  |     |  |  |  |  |  |  |  |     /-- 00d78463          	beq	x15,x13,398 <Path_Planner_Dec.c.ffbb1235+0x105>
+ 394:	|                       |  |     |  |  |  |  |  |  |  |     |   00b00893          	addi	x17,x0,11
+     ###         x = NOT_LOOKED_UP(u, 62);
+ 398:	|                       |  |     |  |  |  |  |  |  |  |     \-> 41000733          	sub	x14,x0,x16
+     ###         y = NOT_LOOKED_UP(v, 63);
+ 39c:	|                       |  |     |  |  |  |  |  |  |  |         40d00eb3          	sub	x29,x0,x13
+     ###         x = NOT_LOOKED_UP(u, 62);
+ 3a0:	|                       |  |     |  |  |  |  |  |  |  |         00c71713          	slli	x14,x14,0xc
+ 3a4:	|                       |  |     |  |  |  |  |  |  |  |         00681813          	slli	x16,x16,0x6
+     ###         y = NOT_LOOKED_UP(v, 63);
+ 3a8:	|                       |  |     |  |  |  |  |  |  |  |         00ce9e93          	slli	x29,x29,0xc
+ 3ac:	|                       |  |     |  |  |  |  |  |  |  |         00669793          	slli	x15,x13,0x6
+     ###         x = NOT_LOOKED_UP(u, 62);
+ 3b0:	|                       |  |     |  |  |  |  |  |  |  |         01076833          	or	x16,x14,x16
+     ###         y = NOT_LOOKED_UP(v, 63);
+ 3b4:	|                       |  |     |  |  |  |  |  |  |  |         00feeeb3          	or	x29,x29,x15
+     ###         x = NOT_LOOKED_UP(u, 62);
+ 3b8:	|                       |  |     |  |  |  |  |  |  |  |         03e86713          	ori	x14,x16,62
+     ###         y = NOT_LOOKED_UP(v, 63);
+ 3bc:	|                       |  |     |  |  |  |  |  |  |  |         03feee93          	ori	x29,x29,63
+     ###         front = count;
+ 3c0:	|                       |  |     |  |  |  |  |  |  |  |         000f8813          	addi	x16,x31,0
+     ###         while (NODE_OF(x) != NODE_OF(y)) {
+ 3c4:	|                    /--|--|-----|--|--|--|--|--|--|--|-------> 01d74f33          	xor	x30,x14,x29
+     ###                 if (IS_LOOKED_UP(x)) path[front++] = NODE_OF(x);
+ 3c8:	|                    |  |  |     |  |  |  |  |  |  |  |         00810793          	addi	x15,x2,8
+     ###         while (NODE_OF(x) != NODE_OF(y)) {
+ 3cc:	|                    |  |  |     |  |  |  |  |  |  |  |         03ff7f13          	andi	x30,x30,63
+     ###                 if (IS_LOOKED_UP(x)) path[front++] = NODE_OF(x);
+ 3d0:	|                    |  |  |     |  |  |  |  |  |  |  |         010787b3          	add	x15,x15,x16
+     ###         while (NODE_OF(x) != NODE_OF(y)) {
+ 3d4:	|                    |  |  |  /--|--|--|--|--|--|--|--|-------- 280f1263          	bne	x30,x0,658 <Path_Planner_Dec.c.ffbb1235+0x3c5>
+     ###         path[front] = NODE_OF(x);                     /* the meeting point */
+ 3d8:	|                    |  |  |  |  |  |  |  |  |  |  |  |         03f77713          	andi	x14,x14,63
+ 3dc:	|                    |  |  |  |  |  |  |  |  |  |  |  |         00e78023          	sb	x14,0(x15)
+ 3e0:	|                    |  |  |  |  |  |  |  |  |  |  |  |         00080f93          	addi	x31,x16,0
+     ###         while (path[front] != v)                      /* move the goal side down after it */
+ 3e4:	|           /--------|--|--|--|--|--|--|--|--|--|--|--|-------> 0007c703          	lbu	x14,0(x15)
+     ###             path[++front] = path[++back];
+ 3e8:	|           |        |  |  |  |  |  |  |  |  |  |  |  |         001f8f93          	addi	x31,x31,1
+     ###         while (path[front] != v)                      /* move the goal side down after it */
+ 3ec:	|           |        |  |  |  |  |  |  |  |  |  |  |  |         00178793          	addi	x15,x15,1
+ 3f0:	|           |     /--|--|--|--|--|--|--|--|--|--|--|--|-------- 64e69663          	bne	x13,x14,a3c <Path_Planner_Dec.c.ffbb1235+0x7a9>
+     ###         if (v == path[SLOT_GOAL]) return count;       /* that was the last piece */
+ 3f4:	|           |     |  |  |  |  |  |  |  |  |  |  |  |  |         01414783          	lbu	x15,20(x2)
+ 3f8:	|           |  /--|--|--|--|--|--|--|--|--|--|--|--|--|-------- 64f69c63          	bne	x13,x15,a50 <Path_Planner_Dec.c.ffbb1235+0x7bd>
+     ### 
+     ###     if (is_encrypted) {
+ 3fc:	|        /--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|-------- 66031463          	bne	x6,x0,a64 <Path_Planner_Dec.c.ffbb1235+0x7d1>
+     ###         path[front] = NODE_OF(x);                     /* the meeting point */
+ 400:	|     /--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|-------> 00000793          	addi	x15,x0,0
+     ###         MESSAGE_2 = message[2];
+     ###         MESSAGE_3 = message[3];
+     ###         MESSAGE_4 = message[4];
+     ###     }
+     ###     // the node values are written into data memory sequentially.
+     ###     for (int i = 0; i < idx; ++i) {
+ 404:	|     |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |         0fffff93          	andi	x31,x31,255
+     ###         NODE_POINT = path_planned[i];
+ 408:	|     |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |         02000737          	lui	x14,0x2000
+ 40c:	|  /--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|-------- 6cc0006f          	jal	x0,ad8 <Path_Planner_Dec.c.ffbb1235+0x845>
+     ###         end_point = NEXT_NODE;
+ 410:	|  |  |  |  |  |  |  |  |  |  |  |  \--|--|--|--|--|--|-------> 00c7c783          	lbu	x15,12(x15)
+     ###     uint32_t d_hi = 0, d_lo = 0;       /* the decrypted block; stays 0 for a plain move */
+ 414:	|  |  |  |  |  |  |  |  |  |  |  |     |  |  |  |  |  |         00000613          	addi	x12,x0,0
+ 418:	|  |  |  |  |  |  |  |  |  |  |  |     |  |  |  |  |  |         00000593          	addi	x11,x0,0
+     ###         end_point = NEXT_NODE;
+ 41c:	|  |  |  |  |  |  |  |  |  |  |  |     |  |  |  |  |  |         0ff7f793          	andi	x15,x15,255
+ 420:	|  |  |  |  |  |  |  |  |  |  |  |     |  |  \--|--|--|-------- e1dff06f          	jal	x0,23c <__ram_size+0x3c>
+ 424:	|  |  |  |  |  |  |  |  |  |  |  |     |  |     \--|--|-------> ffb68e93          	addi	x29,x13,-5
+     ###         u = (piece <= 4) ? path[SLOT_START] : LINE_END(piece - 5);
+ 428:	|  |  |  |  |  |  |  |  |  |  |  |     |  |        |  |         001ef713          	andi	x14,x29,1
+ 42c:	|  |  |  |  |  |  |  |  |  |  |  |     |  |        |  |         00400793          	addi	x15,x0,4
+ 430:	|  |  |  |  |  |  |  |  |  |  |  |     |  |        |  |     /-- 00071463          	bne	x14,x0,438 <Path_Planner_Dec.c.ffbb1235+0x1a5>
+ 434:	|  |  |  |  |  |  |  |  |  |  |  |     |  |        |  |     |   00100793          	addi	x15,x0,1
+ 438:	|  |  |  |  |  |  |  |  |  |  |  |     |  |        |  |     \-> 002efe93          	andi	x29,x29,2
+ 43c:	|  |  |  |  |  |  |  |  |  |  |  |     |  |        |  |     /-- 000e8463          	beq	x29,x0,444 <Path_Planner_Dec.c.ffbb1235+0x1b1>
+ 440:	|  |  |  |  |  |  |  |  |  |  |  |     |  |        |  |     |   01e00e93          	addi	x29,x0,30
+ 444:	|  |  |  |  |  |  |  |  |  |  |  |     |  |        |  |     \-> ff868e13          	addi	x28,x13,-8
+ 448:	|  |  |  |  |  |  |  |  |  |  |  |     |  |        |  |         001e3e13          	sltiu	x28,x28,1
+ 44c:	|  |  |  |  |  |  |  |  |  |  |  |     |  |        |  |         00fe0e33          	add	x28,x28,x15
+ 450:	|  |  |  |  |  |  |  |  |  |  |  |     |  |        |  |         01de0e33          	add	x28,x28,x29
+ 454:	|  |  |  |  |  |  |  |  |  |  |  |     |  \--------|--|-------- e11ff06f          	jal	x0,264 <__ram_size+0x64>
+     ###         v = (piece >= 1 && piece <= 4) ? LINE_END(piece - 1) : path[SLOT_GOAL];
+ 458:	|  |  |  |  |  |  |  |  |  |  |  |     \-----------|--|-------> 01414f03          	lbu	x30,20(x2)
+ 45c:	|  |  |  |  |  |  |  |  |  |  |  |                 \--|-------- e3dff06f          	jal	x0,298 <Path_Planner_Dec.c.ffbb1235+0x5>
+     ###             if (DEPTH_OF(x) < DEPTH_OF(y)) {      /* keep the deeper end in x ... */
+ 460:	|  |  |  |  |  |  |  |  |  |  |  |                    \-------> 00c75e13          	srli	x28,x14,0xc
+ 464:	|  |  |  |  |  |  |  |  |  |  |  |                          /-- 01c7f863          	bgeu	x15,x28,474 <Path_Planner_Dec.c.ffbb1235+0x1e1>
+ 468:	|  |  |  |  |  |  |  |  |  |  |  |                          |   000e8793          	addi	x15,x29,0
+     ###                 x = y;
+ 46c:	|  |  |  |  |  |  |  |  |  |  |  |                          |   00070e93          	addi	x29,x14,0 # 2000000 <__bss_end>
+     ###             if (DEPTH_OF(x) < DEPTH_OF(y)) {      /* keep the deeper end in x ... */
+ 470:	|  |  |  |  |  |  |  |  |  |  |  |                          |   00078713          	addi	x14,x15,0
+     ###             n = PARENT_OF(x);                     /* ... and move it up to its parent */
+ 474:	|  |  |  |  |  |  |  |  |  |  |  |                          \-> 006ede93          	srli	x29,x29,0x6
+     ###             LOOKUP(n, x);
+ 478:	|  |  |  |  |  |  |  |  |  |  |  |                              001ef793          	andi	x15,x29,1
+ 47c:	|  |  |  |  |  |  |  |  |  |  |  |                              020eff13          	andi	x30,x29,32
+     ###             n = PARENT_OF(x);                     /* ... and move it up to its parent */
+ 480:	|  |  |  |  |  |  |  |  |  |  |  |                              03fefe13          	andi	x28,x29,63
+     ###             LOOKUP(n, x);
+ 484:	|  |  |  |  |  |  |  |  |  |  |  |                              40f007b3          	sub	x15,x0,x15
+ 488:	|  |  |  |  |  |  |  |  |  |  |  |                              004eff93          	andi	x31,x29,4
+ 48c:	|  |  |  |  |  |  |  |  |  |  |  |                       /----- 040f0463          	beq	x30,x0,4d4 <Path_Planner_Dec.c.ffbb1235+0x241>
+ 490:	|  |  |  |  |  |  |  |  |  |  |  |  /--------------------|----- 1a0f9063          	bne	x31,x0,630 <Path_Planner_Dec.c.ffbb1235+0x39d>
+ 494:	|  |  |  |  |  |  |  |  |  |  |  |  |                    |      002efe93          	andi	x29,x29,2
+ 498:	|  |  |  |  |  |  |  |  |  |  |  |  |                    |  /-- 020e8463          	beq	x29,x0,4c0 <Path_Planner_Dec.c.ffbb1235+0x22d>
+ 49c:	|  |  |  |  |  |  |  |  |  |  |  |  |                    |  |   0017fe93          	andi	x29,x15,1
+ 4a0:	|  |  |  |  |  |  |  |  |  |  |  |  |                    |  |   06e7f793          	andi	x15,x15,110
+ 4a4:	|  |  |  |  |  |  |  |  |  |  |  |  |                    |  |   01fece93          	xori	x29,x29,31
+ 4a8:	|  |  |  |  |  |  |  |  |  |  |  |  |                    |  |   03f7c793          	xori	x15,x15,63
+ 4ac:	|  |  |  |  |  |  |  |  |  |  |  |  |  /-----------------|--|-> 006e9e93          	slli	x29,x29,0x6
+ 4b0:	|  |  |  |  |  |  |  |  |  |  |  |  |  |                 |  |   00c79793          	slli	x15,x15,0xc
+ 4b4:	|  |  |  |  |  |  |  |  |  |  |  |  |  |                 |  |   00fee7b3          	or	x15,x29,x15
+ 4b8:	|  |  |  |  |  |  |  |  |  |  |  |  |  |                 |  |   01c7eeb3          	or	x29,x15,x28
+ 4bc:	|  |  |  |  |  |  |  |  |  |  |  \--|--|-----------------|--|-- e05ff06f          	jal	x0,2c0 <Path_Planner_Dec.c.ffbb1235+0x2d>
+ 4c0:	|  |  |  |  |  |  |  |  |  |  |     |  |                 |  \-> 0037fe93          	andi	x29,x15,3
+ 4c4:	|  |  |  |  |  |  |  |  |  |  |     |  |                 |      0657f793          	andi	x15,x15,101
+ 4c8:	|  |  |  |  |  |  |  |  |  |  |     |  |                 |      01dece93          	xori	x29,x29,29
+ 4cc:	|  |  |  |  |  |  |  |  |  |  |     |  |                 |      0267c793          	xori	x15,x15,38
+ 4d0:	|  |  |  |  |  |  |  |  |  |  |     |  +-----------------|----- fddff06f          	jal	x0,4ac <Path_Planner_Dec.c.ffbb1235+0x219>
+ 4d4:	|  |  |  |  |  |  |  |  |  |  |     |  |                 \----> 008ef293          	andi	x5,x29,8
+ 4d8:	|  |  |  |  |  |  |  |  |  |  |     |  |                        002eff13          	andi	x30,x29,2
+ 4dc:	|  |  |  |  |  |  |  |  |  |  |     |  |                        010efe93          	andi	x29,x29,16
+ 4e0:	|  |  |  |  |  |  |  |  |  |  |     |  |     /----------------- 0c0e8063          	beq	x29,x0,5a0 <Path_Planner_Dec.c.ffbb1235+0x30d>
+ 4e4:	|  |  |  |  |  |  |  |  |  |  |     |  |     |        /-------- 06028063          	beq	x5,x0,544 <Path_Planner_Dec.c.ffbb1235+0x2b1>
+ 4e8:	|  |  |  |  |  |  |  |  |  |  |     |  |     |        |  /----- 020f8863          	beq	x31,x0,518 <Path_Planner_Dec.c.ffbb1235+0x285>
+ 4ec:	|  |  |  |  |  |  |  |  |  |  |     |  |     |        |  |  /-- 000f0c63          	beq	x30,x0,504 <Path_Planner_Dec.c.ffbb1235+0x271>
+ 4f0:	|  |  |  |  |  |  |  |  |  |  |     |  |     |        |  |  |   0117fe93          	andi	x29,x15,17
+ 4f4:	|  |  |  |  |  |  |  |  |  |  |     |  |     |        |  |  |   0047f793          	andi	x15,x15,4
+ 4f8:	|  |  |  |  |  |  |  |  |  |  |     |  |     |        |  |  |   00dece93          	xori	x29,x29,13
+ 4fc:	|  |  |  |  |  |  |  |  |  |  |     |  |     |        |  |  |   03e7c793          	xori	x15,x15,62
+ 500:	|  |  |  |  |  |  |  |  |  |  |     |  +-----|--------|--|--|-- fadff06f          	jal	x0,4ac <Path_Planner_Dec.c.ffbb1235+0x219>
+ 504:	|  |  |  |  |  |  |  |  |  |  |     |  |     |        |  |  \-> 03b7fe93          	andi	x29,x15,59
+ 508:	|  |  |  |  |  |  |  |  |  |  |     |  |     |        |  |      020ece93          	xori	x29,x29,32
+ 50c:	|  |  |  |  |  |  |  |  |  |  |     |  |     |        |  |      0147f793          	andi	x15,x15,20
+ 510:	|  |  |  |  |  |  |  |  |  |  |     |  |  /--|--------|--|----> 0357c793          	xori	x15,x15,53
+ 514:	|  |  |  |  |  |  |  |  |  |  |     |  +--|--|--------|--|----- f99ff06f          	jal	x0,4ac <Path_Planner_Dec.c.ffbb1235+0x219>
+ 518:	|  |  |  |  |  |  |  |  |  |  |     |  |  |  |        |  \--/-X 000f0c63          	beq	x30,x0,530 <Path_Planner_Dec.c.ffbb1235+0x29d>
+ 51c:	|  |  |  |  |  |  |  |  |  |  |     |  |  |  |        |     |   0097fe93          	andi	x29,x15,9
+ 520:	|  |  |  |  |  |  |  |  |  |  |     |  |  |  |        |     |   03a7f793          	andi	x15,x15,58
+ 524:	|  |  |  |  |  |  |  |  |  |  |     |  |  |  |        |     |   01dece93          	xori	x29,x29,29
+ 528:	|  |  |  |  |  |  |  |  |  |  |     |  |  |  |        |     |   02c7c793          	xori	x15,x15,44
+ 52c:	|  |  |  |  |  |  |  |  |  |  |     |  +--|--|--------|-----|-- f81ff06f          	jal	x0,4ac <Path_Planner_Dec.c.ffbb1235+0x219>
+ 530:	|  |  |  |  |  |  |  |  |  |  |     |  |  |  |        |     \-> 00c7fe93          	andi	x29,x15,12
+ 534:	|  |  |  |  |  |  |  |  |  |  |     |  |  |  |        |         01bece93          	xori	x29,x29,27
+ 538:	|  |  |  |  |  |  |  |  |  |  |     |  |  |  |        |         0237f793          	andi	x15,x15,35
+ 53c:	|  |  |  |  |  |  |  |  |  |  |     |  |  |  |  /-----|-------> 01b7c793          	xori	x15,x15,27
+ 540:	|  |  |  |  |  |  |  |  |  |  |     |  +--|--|--|-----|-------- f6dff06f          	jal	x0,4ac <Path_Planner_Dec.c.ffbb1235+0x219>
+ 544:	|  |  |  |  |  |  |  |  |  |  |     |  |  |  |  |     \--/----X 020f8863          	beq	x31,x0,574 <Path_Planner_Dec.c.ffbb1235+0x2e1>
+ 548:	|  |  |  |  |  |  |  |  |  |  |     |  |  |  |  |        |  /-- 000f0c63          	beq	x30,x0,560 <Path_Planner_Dec.c.ffbb1235+0x2cd>
+ 54c:	|  |  |  |  |  |  |  |  |  |  |     |  |  |  |  |        |  |   0037fe93          	andi	x29,x15,3
+ 550:	|  |  |  |  |  |  |  |  |  |  |     |  |  |  |  |        |  |   00c7f793          	andi	x15,x15,12
+ 554:	|  |  |  |  |  |  |  |  |  |  |     |  |  |  |  |        |  |   019ece93          	xori	x29,x29,25
+ 558:	|  |  |  |  |  |  |  |  |  |  |     |  |  |  |  |        |  |   03d7c793          	xori	x15,x15,61
+ 55c:	|  |  |  |  |  |  |  |  |  |  |     |  +--|--|--|--------|--|-- f51ff06f          	jal	x0,4ac <Path_Planner_Dec.c.ffbb1235+0x219>
+ 560:	|  |  |  |  |  |  |  |  |  |  |     |  |  |  |  |        |  \-> 01c7fe93          	andi	x29,x15,28
+ 564:	|  |  |  |  |  |  |  |  |  |  |     |  |  |  |  |        |      01b7f793          	andi	x15,x15,27
+ 568:	|  |  |  |  |  |  |  |  |  |  |     |  |  |  |  |        |      008ece93          	xori	x29,x29,8
+ 56c:	|  |  |  |  |  |  |  |  |  |  |     |  |  |  |  |        |      00b7c793          	xori	x15,x15,11
+ 570:	|  |  |  |  |  |  |  |  |  |  |     |  +--|--|--|--------|----- f3dff06f          	jal	x0,4ac <Path_Planner_Dec.c.ffbb1235+0x219>
+ 574:	|  |  |  |  |  |  |  |  |  |  |     |  |  |  |  |        \--/-X 000f0c63          	beq	x30,x0,58c <Path_Planner_Dec.c.ffbb1235+0x2f9>
+ 578:	|  |  |  |  |  |  |  |  |  |  |     |  |  |  |  |           |   0187fe93          	andi	x29,x15,24
+ 57c:	|  |  |  |  |  |  |  |  |  |  |     |  |  |  |  |           |   013ece93          	xori	x29,x29,19
+ 580:	|  |  |  |  |  |  |  |  |  |  |     |  |  |  |  |           |   01d7f793          	andi	x15,x15,29
+ 584:	|  |  |  |  |  |  |  |  |  |  |     |  |  |  |  |     /-----|-> 0117c793          	xori	x15,x15,17
+ 588:	|  |  |  |  |  |  |  |  |  |  |     |  +--|--|--|-----|-----|-- f25ff06f          	jal	x0,4ac <Path_Planner_Dec.c.ffbb1235+0x219>
+ 58c:	|  |  |  |  |  |  |  |  |  |  |     |  |  |  |  |     |     \-> 0077fe93          	andi	x29,x15,7
+ 590:	|  |  |  |  |  |  |  |  |  |  |     |  |  |  |  |     |         0057f793          	andi	x15,x15,5
+ 594:	|  |  |  |  |  |  |  |  |  |  |     |  |  |  |  |     |         017ece93          	xori	x29,x29,23
+ 598:	|  |  |  |  |  |  |  |  |  |  |     |  |  |  |  |     |         0387c793          	xori	x15,x15,56
+ 59c:	|  |  |  |  |  |  |  |  |  |  |     |  +--|--|--|-----|-------- f11ff06f          	jal	x0,4ac <Path_Planner_Dec.c.ffbb1235+0x219>
+ 5a0:	|  |  |  |  |  |  |  |  |  |  |     |  |  |  \--|--/--|-------X 04028663          	beq	x5,x0,5ec <Path_Planner_Dec.c.ffbb1235+0x359>
+ 5a4:	|  |  |  |  |  |  |  |  |  |  |     |  |  |     |  |  |  /----- 020f8463          	beq	x31,x0,5cc <Path_Planner_Dec.c.ffbb1235+0x339>
+ 5a8:	|  |  |  |  |  |  |  |  |  |  |     |  |  |     |  |  |  |      0077ff93          	andi	x31,x15,7
+ 5ac:	|  |  |  |  |  |  |  |  |  |  |     |  |  |     |  |  |  |  /-- 000f0a63          	beq	x30,x0,5c0 <Path_Planner_Dec.c.ffbb1235+0x32d>
+ 5b0:	|  |  |  |  |  |  |  |  |  |  |     |  |  |     |  |  |  |  |   0087f793          	andi	x15,x15,8
+ 5b4:	|  |  |  |  |  |  |  |  |  |  |     |  |  |     |  |  |  |  |   00f7ce93          	xori	x29,x15,15
+ 5b8:	|  |  |  |  |  |  |  |  |  |  |     |  |  |     |  |  |  |  |   026fc793          	xori	x15,x31,38
+ 5bc:	|  |  |  |  |  |  |  |  |  |  |     |  +--|-----|--|--|--|--|-- ef1ff06f          	jal	x0,4ac <Path_Planner_Dec.c.ffbb1235+0x219>
+ 5c0:	|  |  |  |  |  |  |  |  |  |  |     |  |  |     |  |  |  |  \-> 009fce93          	xori	x29,x31,9
+ 5c4:	|  |  |  |  |  |  |  |  |  |  |     |  |  |     |  |  |  |      03a7f793          	andi	x15,x15,58
+ 5c8:	|  |  |  |  |  |  |  |  |  |  |     |  |  |     |  |  \--|----- fbdff06f          	jal	x0,584 <Path_Planner_Dec.c.ffbb1235+0x2f1>
+ 5cc:	|  |  |  |  |  |  |  |  |  |  |     |  |  |     |  |     \--/-X 000f0a63          	beq	x30,x0,5e0 <Path_Planner_Dec.c.ffbb1235+0x34d>
+ 5d0:	|  |  |  |  |  |  |  |  |  |  |     |  |  |     |  |        |   00f7fe93          	andi	x29,x15,15
+ 5d4:	|  |  |  |  |  |  |  |  |  |  |     |  |  |     |  |        |   007ece93          	xori	x29,x29,7
+ 5d8:	|  |  |  |  |  |  |  |  |  |  |     |  |  |     |  |        |   01e7f793          	andi	x15,x15,30
+ 5dc:	|  |  |  |  |  |  |  |  |  |  |     |  |  |     \--|--------|-- f61ff06f          	jal	x0,53c <Path_Planner_Dec.c.ffbb1235+0x2a9>
+ 5e0:	|  |  |  |  |  |  |  |  |  |  |     |  |  |        |        \-> 00b7fe93          	andi	x29,x15,11
+ 5e4:	|  |  |  |  |  |  |  |  |  |  |     |  |  |        |            00c7f793          	andi	x15,x15,12
+ 5e8:	|  |  |  |  |  |  |  |  |  |  |     |  +--|--------|----------- ec5ff06f          	jal	x0,4ac <Path_Planner_Dec.c.ffbb1235+0x219>
+ 5ec:	|  |  |  |  |  |  |  |  |  |  |     |  |  |        \-----/----X 020f8663          	beq	x31,x0,618 <Path_Planner_Dec.c.ffbb1235+0x385>
+ 5f0:	|  |  |  |  |  |  |  |  |  |  |     |  |  |              |  /-- 000f0c63          	beq	x30,x0,608 <Path_Planner_Dec.c.ffbb1235+0x375>
+ 5f4:	|  |  |  |  |  |  |  |  |  |  |     |  |  |              |  |   0047fe93          	andi	x29,x15,4
+ 5f8:	|  |  |  |  |  |  |  |  |  |  |     |  |  |              |  |   0097f793          	andi	x15,x15,9
+ 5fc:	|  |  |  |  |  |  |  |  |  |  |     |  |  |              |  |   001ece93          	xori	x29,x29,1
+ 600:	|  |  |  |  |  |  |  |  |  |  |     |  |  |              |  |   01f7c793          	xori	x15,x15,31
+ 604:	|  |  |  |  |  |  |  |  |  |  |     |  +--|--------------|--|-- ea9ff06f          	jal	x0,4ac <Path_Planner_Dec.c.ffbb1235+0x219>
+ 608:	|  |  |  |  |  |  |  |  |  |  |     |  |  |              |  \-> 0067fe93          	andi	x29,x15,6
+ 60c:	|  |  |  |  |  |  |  |  |  |  |     |  |  |              |      00eece93          	xori	x29,x29,14
+ 610:	|  |  |  |  |  |  |  |  |  |  |     |  |  |              |      03e7f793          	andi	x15,x15,62
+ 614:	|  |  |  |  |  |  |  |  |  |  |     |  |  \--------------|----- efdff06f          	jal	x0,510 <Path_Planner_Dec.c.ffbb1235+0x27d>
+ 618:	|  |  |  |  |  |  |  |  |  |  |     |  |                 \--/-X 020f0263          	beq	x30,x0,63c <Path_Planner_Dec.c.ffbb1235+0x3a9>
+ 61c:	|  |  |  |  |  |  |  |  |  |  |     |  |                    |   0027fe93          	andi	x29,x15,2
+ 620:	|  |  |  |  |  |  |  |  |  |  |     |  |                    |   01e7f793          	andi	x15,x15,30
+ 624:	|  |  |  |  |  |  |  |  |  |  |     |  |                    |   004ece93          	xori	x29,x29,4
+ 628:	|  |  |  |  |  |  |  |  |  |  |     |  |                    |   03a7c793          	xori	x15,x15,58
+ 62c:	|  |  |  |  |  |  |  |  |  |  |     |  +--------------------|-- e81ff06f          	jal	x0,4ac <Path_Planner_Dec.c.ffbb1235+0x219>
+ 630:	|  |  |  |  |  |  |  |  |  |  |     \--|--------------------|-> 07400793          	addi	x15,x0,116
+ 634:	|  |  |  |  |  |  |  |  |  |  |        |                    |   00100e93          	addi	x29,x0,1
+ 638:	|  |  |  |  |  |  |  |  |  |  |        +--------------------|-- e75ff06f          	jal	x0,4ac <Path_Planner_Dec.c.ffbb1235+0x219>
+ 63c:	|  |  |  |  |  |  |  |  |  |  |        |                    \-> 01000793          	addi	x15,x0,16
+ 640:	|  |  |  |  |  |  |  |  |  |  |        |                        00500e93          	addi	x29,x0,5
+ 644:	|  |  |  |  |  |  |  |  |  |  |        \----------------------- e69ff06f          	jal	x0,4ac <Path_Planner_Dec.c.ffbb1235+0x219>
+     ###         score = SCORE_BASE + LINE_PART(route) - TWICE(path[route] + path[5 + ((route - 1) ^ 1)]);
+ 648:	|  |  |  |  |  |  |  |  |  \--|-------------------------------> 25400713          	addi	x14,x0,596
+ 64c:	|  |  |  |  |  |  |  |  +-----|-------------------------------- cbc50ee3          	beq	x10,x28,308 <Path_Planner_Dec.c.ffbb1235+0x75>
+ 650:	|  |  |  |  |  |  |  |  |     |                                 29e00713          	addi	x14,x0,670
+ 654:	|  |  |  |  |  |  |  |  \-----|-------------------------------- cb5ff06f          	jal	x0,308 <Path_Planner_Dec.c.ffbb1235+0x75>
+     ###             if (DEPTH_OF(x) >= DEPTH_OF(y)) {         /* x is deeper: write it, move it up */
+ 658:	|  |  |  |  |  |  |  |        \-------------------------------> 00c75f13          	srli	x30,x14,0xc
+ 65c:	|  |  |  |  |  |  |  |                                          00cedf93          	srli	x31,x29,0xc
+ 660:	|  |  |  |  |  |  |  |           /----------------------------- 1fff6663          	bltu	x30,x31,84c <Path_Planner_Dec.c.ffbb1235+0x5b9>
+     ###                 if (IS_LOOKED_UP(x)) path[front++] = NODE_OF(x);
+ 664:	|  |  |  |  |  |  |  |           |                              01375f13          	srli	x30,x14,0x13
+ 668:	|  |  |  |  |  |  |  |           |                          /-- 000f1863          	bne	x30,x0,678 <Path_Planner_Dec.c.ffbb1235+0x3e5>
+ 66c:	|  |  |  |  |  |  |  |           |                          |   03f77f13          	andi	x30,x14,63
+ 670:	|  |  |  |  |  |  |  |           |                          |   00180813          	addi	x16,x16,1
+ 674:	|  |  |  |  |  |  |  |           |                          |   01e78023          	sb	x30,0(x15)
+     ###                 n = PARENT_OF(x);
+ 678:	|  |  |  |  |  |  |  |           |                          \-> 00675f13          	srli	x30,x14,0x6
+     ###                 LOOKUP(n, x);
+ 67c:	|  |  |  |  |  |  |  |           |                              001f7713          	andi	x14,x30,1
+ 680:	|  |  |  |  |  |  |  |           |                              020f7f93          	andi	x31,x30,32
+     ###                 n = PARENT_OF(x);
+ 684:	|  |  |  |  |  |  |  |           |                              03ff7793          	andi	x15,x30,63
+     ###                 LOOKUP(n, x);
+ 688:	|  |  |  |  |  |  |  |           |                              40e00733          	sub	x14,x0,x14
+ 68c:	|  |  |  |  |  |  |  |           |                              004f7293          	andi	x5,x30,4
+ 690:	|  |  |  |  |  |  |  |           |                       /----- 040f8463          	beq	x31,x0,6d8 <Path_Planner_Dec.c.ffbb1235+0x445>
+ 694:	|  |  |  |  |  |  |  |           |  /--------------------|----- 1a029063          	bne	x5,x0,834 <Path_Planner_Dec.c.ffbb1235+0x5a1>
+ 698:	|  |  |  |  |  |  |  |           |  |                    |      002f7f13          	andi	x30,x30,2
+ 69c:	|  |  |  |  |  |  |  |           |  |                    |  /-- 020f0463          	beq	x30,x0,6c4 <Path_Planner_Dec.c.ffbb1235+0x431>
+ 6a0:	|  |  |  |  |  |  |  |           |  |                    |  |   00177f13          	andi	x30,x14,1
+ 6a4:	|  |  |  |  |  |  |  |           |  |                    |  |   06e77713          	andi	x14,x14,110
+ 6a8:	|  |  |  |  |  |  |  |           |  |                    |  |   01ff4f13          	xori	x30,x30,31
+ 6ac:	|  |  |  |  |  |  |  |           |  |                    |  |   03f74713          	xori	x14,x14,63
+ 6b0:	|  |  |  |  |  |  |  |           |  |  /-----------------|--|-> 006f1f13          	slli	x30,x30,0x6
+ 6b4:	|  |  |  |  |  |  |  |           |  |  |                 |  |   00c71713          	slli	x14,x14,0xc
+ 6b8:	|  |  |  |  |  |  |  |           |  |  |                 |  |   00ef6733          	or	x14,x30,x14
+ 6bc:	|  |  |  |  |  |  |  |           |  |  |                 |  |   00f76733          	or	x14,x14,x15
+ 6c0:	|  |  |  |  |  |  |  +-----------|--|--|-----------------|--|-- d05ff06f          	jal	x0,3c4 <Path_Planner_Dec.c.ffbb1235+0x131>
+ 6c4:	|  |  |  |  |  |  |  |           |  |  |                 |  \-> 00377f13          	andi	x30,x14,3
+ 6c8:	|  |  |  |  |  |  |  |           |  |  |                 |      06577713          	andi	x14,x14,101
+ 6cc:	|  |  |  |  |  |  |  |           |  |  |                 |      01df4f13          	xori	x30,x30,29
+ 6d0:	|  |  |  |  |  |  |  |           |  |  |                 |      02674713          	xori	x14,x14,38
+ 6d4:	|  |  |  |  |  |  |  |           |  |  +-----------------|----- fddff06f          	jal	x0,6b0 <Path_Planner_Dec.c.ffbb1235+0x41d>
+ 6d8:	|  |  |  |  |  |  |  |           |  |  |                 \----> 008f7393          	andi	x7,x30,8
+ 6dc:	|  |  |  |  |  |  |  |           |  |  |                        002f7f93          	andi	x31,x30,2
+ 6e0:	|  |  |  |  |  |  |  |           |  |  |                        010f7f13          	andi	x30,x30,16
+ 6e4:	|  |  |  |  |  |  |  |           |  |  |     /----------------- 0c0f0063          	beq	x30,x0,7a4 <Path_Planner_Dec.c.ffbb1235+0x511>
+ 6e8:	|  |  |  |  |  |  |  |           |  |  |     |        /-------- 06038063          	beq	x7,x0,748 <Path_Planner_Dec.c.ffbb1235+0x4b5>
+ 6ec:	|  |  |  |  |  |  |  |           |  |  |     |        |  /----- 02028863          	beq	x5,x0,71c <Path_Planner_Dec.c.ffbb1235+0x489>
+ 6f0:	|  |  |  |  |  |  |  |           |  |  |     |        |  |  /-- 000f8c63          	beq	x31,x0,708 <Path_Planner_Dec.c.ffbb1235+0x475>
+ 6f4:	|  |  |  |  |  |  |  |           |  |  |     |        |  |  |   01177f13          	andi	x30,x14,17
+ 6f8:	|  |  |  |  |  |  |  |           |  |  |     |        |  |  |   00477713          	andi	x14,x14,4
+ 6fc:	|  |  |  |  |  |  |  |           |  |  |     |        |  |  |   00df4f13          	xori	x30,x30,13
+ 700:	|  |  |  |  |  |  |  |           |  |  |     |        |  |  |   03e74713          	xori	x14,x14,62
+ 704:	|  |  |  |  |  |  |  |           |  |  +-----|--------|--|--|-- fadff06f          	jal	x0,6b0 <Path_Planner_Dec.c.ffbb1235+0x41d>
+ 708:	|  |  |  |  |  |  |  |           |  |  |     |        |  |  \-> 03b77f13          	andi	x30,x14,59
+ 70c:	|  |  |  |  |  |  |  |           |  |  |     |        |  |      020f4f13          	xori	x30,x30,32
+ 710:	|  |  |  |  |  |  |  |           |  |  |     |        |  |      01477713          	andi	x14,x14,20
+ 714:	|  |  |  |  |  |  |  |           |  |  |  /--|--------|--|----> 03574713          	xori	x14,x14,53
+ 718:	|  |  |  |  |  |  |  |           |  |  +--|--|--------|--|----- f99ff06f          	jal	x0,6b0 <Path_Planner_Dec.c.ffbb1235+0x41d>
+ 71c:	|  |  |  |  |  |  |  |           |  |  |  |  |        |  \--/-X 000f8c63          	beq	x31,x0,734 <Path_Planner_Dec.c.ffbb1235+0x4a1>
+ 720:	|  |  |  |  |  |  |  |           |  |  |  |  |        |     |   00977f13          	andi	x30,x14,9
+ 724:	|  |  |  |  |  |  |  |           |  |  |  |  |        |     |   03a77713          	andi	x14,x14,58
+ 728:	|  |  |  |  |  |  |  |           |  |  |  |  |        |     |   01df4f13          	xori	x30,x30,29
+ 72c:	|  |  |  |  |  |  |  |           |  |  |  |  |        |     |   02c74713          	xori	x14,x14,44
+ 730:	|  |  |  |  |  |  |  |           |  |  +--|--|--------|-----|-- f81ff06f          	jal	x0,6b0 <Path_Planner_Dec.c.ffbb1235+0x41d>
+ 734:	|  |  |  |  |  |  |  |           |  |  |  |  |        |     \-> 00c77f13          	andi	x30,x14,12
+ 738:	|  |  |  |  |  |  |  |           |  |  |  |  |        |         01bf4f13          	xori	x30,x30,27
+ 73c:	|  |  |  |  |  |  |  |           |  |  |  |  |        |         02377713          	andi	x14,x14,35
+ 740:	|  |  |  |  |  |  |  |           |  |  |  |  |  /-----|-------> 01b74713          	xori	x14,x14,27
+ 744:	|  |  |  |  |  |  |  |           |  |  +--|--|--|-----|-------- f6dff06f          	jal	x0,6b0 <Path_Planner_Dec.c.ffbb1235+0x41d>
+ 748:	|  |  |  |  |  |  |  |           |  |  |  |  |  |     \--/----X 02028863          	beq	x5,x0,778 <Path_Planner_Dec.c.ffbb1235+0x4e5>
+ 74c:	|  |  |  |  |  |  |  |           |  |  |  |  |  |        |  /-- 000f8c63          	beq	x31,x0,764 <Path_Planner_Dec.c.ffbb1235+0x4d1>
+ 750:	|  |  |  |  |  |  |  |           |  |  |  |  |  |        |  |   00377f13          	andi	x30,x14,3
+ 754:	|  |  |  |  |  |  |  |           |  |  |  |  |  |        |  |   00c77713          	andi	x14,x14,12
+ 758:	|  |  |  |  |  |  |  |           |  |  |  |  |  |        |  |   019f4f13          	xori	x30,x30,25
+ 75c:	|  |  |  |  |  |  |  |           |  |  |  |  |  |        |  |   03d74713          	xori	x14,x14,61
+ 760:	|  |  |  |  |  |  |  |           |  |  +--|--|--|--------|--|-- f51ff06f          	jal	x0,6b0 <Path_Planner_Dec.c.ffbb1235+0x41d>
+ 764:	|  |  |  |  |  |  |  |           |  |  |  |  |  |        |  \-> 01c77f13          	andi	x30,x14,28
+ 768:	|  |  |  |  |  |  |  |           |  |  |  |  |  |        |      01b77713          	andi	x14,x14,27
+ 76c:	|  |  |  |  |  |  |  |           |  |  |  |  |  |        |      008f4f13          	xori	x30,x30,8
+ 770:	|  |  |  |  |  |  |  |           |  |  |  |  |  |        |      00b74713          	xori	x14,x14,11
+ 774:	|  |  |  |  |  |  |  |           |  |  +--|--|--|--------|----- f3dff06f          	jal	x0,6b0 <Path_Planner_Dec.c.ffbb1235+0x41d>
+ 778:	|  |  |  |  |  |  |  |           |  |  |  |  |  |        \--/-X 000f8c63          	beq	x31,x0,790 <Path_Planner_Dec.c.ffbb1235+0x4fd>
+ 77c:	|  |  |  |  |  |  |  |           |  |  |  |  |  |           |   01877f13          	andi	x30,x14,24
+ 780:	|  |  |  |  |  |  |  |           |  |  |  |  |  |           |   013f4f13          	xori	x30,x30,19
+ 784:	|  |  |  |  |  |  |  |           |  |  |  |  |  |           |   01d77713          	andi	x14,x14,29
+ 788:	|  |  |  |  |  |  |  |           |  |  |  |  |  |     /-----|-> 01174713          	xori	x14,x14,17
+ 78c:	|  |  |  |  |  |  |  |           |  |  +--|--|--|-----|-----|-- f25ff06f          	jal	x0,6b0 <Path_Planner_Dec.c.ffbb1235+0x41d>
+ 790:	|  |  |  |  |  |  |  |           |  |  |  |  |  |     |     \-> 00777f13          	andi	x30,x14,7
+ 794:	|  |  |  |  |  |  |  |           |  |  |  |  |  |     |         00577713          	andi	x14,x14,5
+ 798:	|  |  |  |  |  |  |  |           |  |  |  |  |  |     |         017f4f13          	xori	x30,x30,23
+ 79c:	|  |  |  |  |  |  |  |           |  |  |  |  |  |     |         03874713          	xori	x14,x14,56
+ 7a0:	|  |  |  |  |  |  |  |           |  |  +--|--|--|-----|-------- f11ff06f          	jal	x0,6b0 <Path_Planner_Dec.c.ffbb1235+0x41d>
+ 7a4:	|  |  |  |  |  |  |  |           |  |  |  |  \--|--/--|-------X 04038663          	beq	x7,x0,7f0 <Path_Planner_Dec.c.ffbb1235+0x55d>
+ 7a8:	|  |  |  |  |  |  |  |           |  |  |  |     |  |  |  /----- 02028463          	beq	x5,x0,7d0 <Path_Planner_Dec.c.ffbb1235+0x53d>
+ 7ac:	|  |  |  |  |  |  |  |           |  |  |  |     |  |  |  |      00777293          	andi	x5,x14,7
+ 7b0:	|  |  |  |  |  |  |  |           |  |  |  |     |  |  |  |  /-- 000f8a63          	beq	x31,x0,7c4 <Path_Planner_Dec.c.ffbb1235+0x531>
+ 7b4:	|  |  |  |  |  |  |  |           |  |  |  |     |  |  |  |  |   00877713          	andi	x14,x14,8
+ 7b8:	|  |  |  |  |  |  |  |           |  |  |  |     |  |  |  |  |   00f74f13          	xori	x30,x14,15
+ 7bc:	|  |  |  |  |  |  |  |           |  |  |  |     |  |  |  |  |   0262c713          	xori	x14,x5,38
+ 7c0:	|  |  |  |  |  |  |  |           |  |  +--|-----|--|--|--|--|-- ef1ff06f          	jal	x0,6b0 <Path_Planner_Dec.c.ffbb1235+0x41d>
+ 7c4:	|  |  |  |  |  |  |  |           |  |  |  |     |  |  |  |  \-> 0092cf13          	xori	x30,x5,9
+ 7c8:	|  |  |  |  |  |  |  |           |  |  |  |     |  |  |  |      03a77713          	andi	x14,x14,58
+ 7cc:	|  |  |  |  |  |  |  |           |  |  |  |     |  |  \--|----- fbdff06f          	jal	x0,788 <Path_Planner_Dec.c.ffbb1235+0x4f5>
+ 7d0:	|  |  |  |  |  |  |  |           |  |  |  |     |  |     \--/-X 000f8a63          	beq	x31,x0,7e4 <Path_Planner_Dec.c.ffbb1235+0x551>
+ 7d4:	|  |  |  |  |  |  |  |           |  |  |  |     |  |        |   00f77f13          	andi	x30,x14,15
+ 7d8:	|  |  |  |  |  |  |  |           |  |  |  |     |  |        |   007f4f13          	xori	x30,x30,7
+ 7dc:	|  |  |  |  |  |  |  |           |  |  |  |     |  |        |   01e77713          	andi	x14,x14,30
+ 7e0:	|  |  |  |  |  |  |  |           |  |  |  |     \--|--------|-- f61ff06f          	jal	x0,740 <Path_Planner_Dec.c.ffbb1235+0x4ad>
+ 7e4:	|  |  |  |  |  |  |  |           |  |  |  |        |        \-> 00b77f13          	andi	x30,x14,11
+ 7e8:	|  |  |  |  |  |  |  |           |  |  |  |        |            00c77713          	andi	x14,x14,12
+ 7ec:	|  |  |  |  |  |  |  |           |  |  +--|--------|----------- ec5ff06f          	jal	x0,6b0 <Path_Planner_Dec.c.ffbb1235+0x41d>
+ 7f0:	|  |  |  |  |  |  |  |           |  |  |  |        \-----/----X 02028663          	beq	x5,x0,81c <Path_Planner_Dec.c.ffbb1235+0x589>
+ 7f4:	|  |  |  |  |  |  |  |           |  |  |  |              |  /-- 000f8c63          	beq	x31,x0,80c <Path_Planner_Dec.c.ffbb1235+0x579>
+ 7f8:	|  |  |  |  |  |  |  |           |  |  |  |              |  |   00477f13          	andi	x30,x14,4
+ 7fc:	|  |  |  |  |  |  |  |           |  |  |  |              |  |   00977713          	andi	x14,x14,9
+ 800:	|  |  |  |  |  |  |  |           |  |  |  |              |  |   001f4f13          	xori	x30,x30,1
+ 804:	|  |  |  |  |  |  |  |           |  |  |  |              |  |   01f74713          	xori	x14,x14,31
+ 808:	|  |  |  |  |  |  |  |           |  |  +--|--------------|--|-- ea9ff06f          	jal	x0,6b0 <Path_Planner_Dec.c.ffbb1235+0x41d>
+ 80c:	|  |  |  |  |  |  |  |           |  |  |  |              |  \-> 00677f13          	andi	x30,x14,6
+ 810:	|  |  |  |  |  |  |  |           |  |  |  |              |      00ef4f13          	xori	x30,x30,14
+ 814:	|  |  |  |  |  |  |  |           |  |  |  |              |      03e77713          	andi	x14,x14,62
+ 818:	|  |  |  |  |  |  |  |           |  |  |  \--------------|----- efdff06f          	jal	x0,714 <Path_Planner_Dec.c.ffbb1235+0x481>
+ 81c:	|  |  |  |  |  |  |  |           |  |  |                 \--/-X 020f8263          	beq	x31,x0,840 <Path_Planner_Dec.c.ffbb1235+0x5ad>
+ 820:	|  |  |  |  |  |  |  |           |  |  |                    |   00277f13          	andi	x30,x14,2
+ 824:	|  |  |  |  |  |  |  |           |  |  |                    |   01e77713          	andi	x14,x14,30
+ 828:	|  |  |  |  |  |  |  |           |  |  |                    |   004f4f13          	xori	x30,x30,4
+ 82c:	|  |  |  |  |  |  |  |           |  |  |                    |   03a74713          	xori	x14,x14,58
+ 830:	|  |  |  |  |  |  |  |           |  |  +--------------------|-- e81ff06f          	jal	x0,6b0 <Path_Planner_Dec.c.ffbb1235+0x41d>
+ 834:	|  |  |  |  |  |  |  |           |  \--|--------------------|-> 07400713          	addi	x14,x0,116
+ 838:	|  |  |  |  |  |  |  |           |     |                    |   00100f13          	addi	x30,x0,1
+ 83c:	|  |  |  |  |  |  |  |           |     +--------------------|-- e75ff06f          	jal	x0,6b0 <Path_Planner_Dec.c.ffbb1235+0x41d>
+ 840:	|  |  |  |  |  |  |  |           |     |                    \-> 00050f13          	addi	x30,x10,0
+ 844:	|  |  |  |  |  |  |  |           |     |                        01000713          	addi	x14,x0,16
+ 848:	|  |  |  |  |  |  |  |           |     \----------------------- e69ff06f          	jal	x0,6b0 <Path_Planner_Dec.c.ffbb1235+0x41d>
+     ###                 if (IS_LOOKED_UP(y)) path[back--] = NODE_OF(y);
+ 84c:	|  |  |  |  |  |  |  |           \----------------------------> 013ed793          	srli	x15,x29,0x13
+ 850:	|  |  |  |  |  |  |  |                                      /-- 00079c63          	bne	x15,x0,868 <Path_Planner_Dec.c.ffbb1235+0x5d5>
+ 854:	|  |  |  |  |  |  |  |                                      |   03010793          	addi	x15,x2,48
+ 858:	|  |  |  |  |  |  |  |                                      |   011787b3          	add	x15,x15,x17
+ 85c:	|  |  |  |  |  |  |  |                                      |   03feff13          	andi	x30,x29,63
+ 860:	|  |  |  |  |  |  |  |                                      |   fde78c23          	sb	x30,-40(x15)
+ 864:	|  |  |  |  |  |  |  |                                      |   fff88893          	addi	x17,x17,-1
+     ###                 n = PARENT_OF(y);
+ 868:	|  |  |  |  |  |  |  |                                      \-> 006edf13          	srli	x30,x29,0x6
+     ###                 LOOKUP(n, y);
+ 86c:	|  |  |  |  |  |  |  |                                          001f7793          	andi	x15,x30,1
+ 870:	|  |  |  |  |  |  |  |                                          020f7f93          	andi	x31,x30,32
+     ###                 n = PARENT_OF(y);
+ 874:	|  |  |  |  |  |  |  |                                          03ff7e93          	andi	x29,x30,63
+     ###                 LOOKUP(n, y);
+ 878:	|  |  |  |  |  |  |  |                                          40f007b3          	sub	x15,x0,x15
+ 87c:	|  |  |  |  |  |  |  |                                          004f7293          	andi	x5,x30,4
+ 880:	|  |  |  |  |  |  |  |                                   /----- 040f8463          	beq	x31,x0,8c8 <Path_Planner_Dec.c.ffbb1235+0x635>
+ 884:	|  |  |  |  |  |  |  |              /--------------------|----- 1a029063          	bne	x5,x0,a24 <Path_Planner_Dec.c.ffbb1235+0x791>
+ 888:	|  |  |  |  |  |  |  |              |                    |      002f7f13          	andi	x30,x30,2
+ 88c:	|  |  |  |  |  |  |  |              |                    |  /-- 020f0463          	beq	x30,x0,8b4 <Path_Planner_Dec.c.ffbb1235+0x621>
+ 890:	|  |  |  |  |  |  |  |              |                    |  |   0017ff13          	andi	x30,x15,1
+ 894:	|  |  |  |  |  |  |  |              |                    |  |   06e7f793          	andi	x15,x15,110
+ 898:	|  |  |  |  |  |  |  |              |                    |  |   01ff4f13          	xori	x30,x30,31
+ 89c:	|  |  |  |  |  |  |  |              |                    |  |   03f7c793          	xori	x15,x15,63
+ 8a0:	|  |  |  |  |  |  |  |              |  /-----------------|--|-> 006f1f13          	slli	x30,x30,0x6
+ 8a4:	|  |  |  |  |  |  |  |              |  |                 |  |   00c79793          	slli	x15,x15,0xc
+ 8a8:	|  |  |  |  |  |  |  |              |  |                 |  |   00ff67b3          	or	x15,x30,x15
+ 8ac:	|  |  |  |  |  |  |  |              |  |                 |  |   01d7eeb3          	or	x29,x15,x29
+ 8b0:	|  |  |  |  |  |  |  \--------------|--|-----------------|--|-- b15ff06f          	jal	x0,3c4 <Path_Planner_Dec.c.ffbb1235+0x131>
+ 8b4:	|  |  |  |  |  |  |                 |  |                 |  \-> 0037ff13          	andi	x30,x15,3
+ 8b8:	|  |  |  |  |  |  |                 |  |                 |      0657f793          	andi	x15,x15,101
+ 8bc:	|  |  |  |  |  |  |                 |  |                 |      01df4f13          	xori	x30,x30,29
+ 8c0:	|  |  |  |  |  |  |                 |  |                 |      0267c793          	xori	x15,x15,38
+ 8c4:	|  |  |  |  |  |  |                 |  +-----------------|----- fddff06f          	jal	x0,8a0 <Path_Planner_Dec.c.ffbb1235+0x60d>
+ 8c8:	|  |  |  |  |  |  |                 |  |                 \----> 008f7393          	andi	x7,x30,8
+ 8cc:	|  |  |  |  |  |  |                 |  |                        002f7f93          	andi	x31,x30,2
+ 8d0:	|  |  |  |  |  |  |                 |  |                        010f7f13          	andi	x30,x30,16
+ 8d4:	|  |  |  |  |  |  |                 |  |     /----------------- 0c0f0063          	beq	x30,x0,994 <Path_Planner_Dec.c.ffbb1235+0x701>
+ 8d8:	|  |  |  |  |  |  |                 |  |     |        /-------- 06038063          	beq	x7,x0,938 <Path_Planner_Dec.c.ffbb1235+0x6a5>
+ 8dc:	|  |  |  |  |  |  |                 |  |     |        |  /----- 02028863          	beq	x5,x0,90c <Path_Planner_Dec.c.ffbb1235+0x679>
+ 8e0:	|  |  |  |  |  |  |                 |  |     |        |  |  /-- 000f8c63          	beq	x31,x0,8f8 <Path_Planner_Dec.c.ffbb1235+0x665>
+ 8e4:	|  |  |  |  |  |  |                 |  |     |        |  |  |   0117ff13          	andi	x30,x15,17
+ 8e8:	|  |  |  |  |  |  |                 |  |     |        |  |  |   0047f793          	andi	x15,x15,4
+ 8ec:	|  |  |  |  |  |  |                 |  |     |        |  |  |   00df4f13          	xori	x30,x30,13
+ 8f0:	|  |  |  |  |  |  |                 |  |     |        |  |  |   03e7c793          	xori	x15,x15,62
+ 8f4:	|  |  |  |  |  |  |                 |  +-----|--------|--|--|-- fadff06f          	jal	x0,8a0 <Path_Planner_Dec.c.ffbb1235+0x60d>
+ 8f8:	|  |  |  |  |  |  |                 |  |     |        |  |  \-> 03b7ff13          	andi	x30,x15,59
+ 8fc:	|  |  |  |  |  |  |                 |  |     |        |  |      020f4f13          	xori	x30,x30,32
+ 900:	|  |  |  |  |  |  |                 |  |     |        |  |      0147f793          	andi	x15,x15,20
+ 904:	|  |  |  |  |  |  |                 |  |  /--|--------|--|----> 0357c793          	xori	x15,x15,53
+ 908:	|  |  |  |  |  |  |                 |  +--|--|--------|--|----- f99ff06f          	jal	x0,8a0 <Path_Planner_Dec.c.ffbb1235+0x60d>
+ 90c:	|  |  |  |  |  |  |                 |  |  |  |        |  \--/-X 000f8c63          	beq	x31,x0,924 <Path_Planner_Dec.c.ffbb1235+0x691>
+ 910:	|  |  |  |  |  |  |                 |  |  |  |        |     |   0097ff13          	andi	x30,x15,9
+ 914:	|  |  |  |  |  |  |                 |  |  |  |        |     |   03a7f793          	andi	x15,x15,58
+ 918:	|  |  |  |  |  |  |                 |  |  |  |        |     |   01df4f13          	xori	x30,x30,29
+ 91c:	|  |  |  |  |  |  |                 |  |  |  |        |     |   02c7c793          	xori	x15,x15,44
+ 920:	|  |  |  |  |  |  |                 |  +--|--|--------|-----|-- f81ff06f          	jal	x0,8a0 <Path_Planner_Dec.c.ffbb1235+0x60d>
+ 924:	|  |  |  |  |  |  |                 |  |  |  |        |     \-> 00c7ff13          	andi	x30,x15,12
+ 928:	|  |  |  |  |  |  |                 |  |  |  |        |         01bf4f13          	xori	x30,x30,27
+ 92c:	|  |  |  |  |  |  |                 |  |  |  |        |         0237f793          	andi	x15,x15,35
+ 930:	|  |  |  |  |  |  |                 |  |  |  |  /-----|-------> 01b7c793          	xori	x15,x15,27
+ 934:	|  |  |  |  |  |  |                 |  +--|--|--|-----|-------- f6dff06f          	jal	x0,8a0 <Path_Planner_Dec.c.ffbb1235+0x60d>
+ 938:	|  |  |  |  |  |  |                 |  |  |  |  |     \--/----X 02028863          	beq	x5,x0,968 <Path_Planner_Dec.c.ffbb1235+0x6d5>
+ 93c:	|  |  |  |  |  |  |                 |  |  |  |  |        |  /-- 000f8c63          	beq	x31,x0,954 <Path_Planner_Dec.c.ffbb1235+0x6c1>
+ 940:	|  |  |  |  |  |  |                 |  |  |  |  |        |  |   0037ff13          	andi	x30,x15,3
+ 944:	|  |  |  |  |  |  |                 |  |  |  |  |        |  |   00c7f793          	andi	x15,x15,12
+ 948:	|  |  |  |  |  |  |                 |  |  |  |  |        |  |   019f4f13          	xori	x30,x30,25
+ 94c:	|  |  |  |  |  |  |                 |  |  |  |  |        |  |   03d7c793          	xori	x15,x15,61
+ 950:	|  |  |  |  |  |  |                 |  +--|--|--|--------|--|-- f51ff06f          	jal	x0,8a0 <Path_Planner_Dec.c.ffbb1235+0x60d>
+ 954:	|  |  |  |  |  |  |                 |  |  |  |  |        |  \-> 01c7ff13          	andi	x30,x15,28
+ 958:	|  |  |  |  |  |  |                 |  |  |  |  |        |      01b7f793          	andi	x15,x15,27
+ 95c:	|  |  |  |  |  |  |                 |  |  |  |  |        |      008f4f13          	xori	x30,x30,8
+ 960:	|  |  |  |  |  |  |                 |  |  |  |  |        |      00b7c793          	xori	x15,x15,11
+ 964:	|  |  |  |  |  |  |                 |  +--|--|--|--------|----- f3dff06f          	jal	x0,8a0 <Path_Planner_Dec.c.ffbb1235+0x60d>
+ 968:	|  |  |  |  |  |  |                 |  |  |  |  |        \--/-X 000f8c63          	beq	x31,x0,980 <Path_Planner_Dec.c.ffbb1235+0x6ed>
+ 96c:	|  |  |  |  |  |  |                 |  |  |  |  |           |   0187ff13          	andi	x30,x15,24
+ 970:	|  |  |  |  |  |  |                 |  |  |  |  |           |   013f4f13          	xori	x30,x30,19
+ 974:	|  |  |  |  |  |  |                 |  |  |  |  |           |   01d7f793          	andi	x15,x15,29
+ 978:	|  |  |  |  |  |  |                 |  |  |  |  |     /-----|-> 0117c793          	xori	x15,x15,17
+ 97c:	|  |  |  |  |  |  |                 |  +--|--|--|-----|-----|-- f25ff06f          	jal	x0,8a0 <Path_Planner_Dec.c.ffbb1235+0x60d>
+ 980:	|  |  |  |  |  |  |                 |  |  |  |  |     |     \-> 0077ff13          	andi	x30,x15,7
+ 984:	|  |  |  |  |  |  |                 |  |  |  |  |     |         0057f793          	andi	x15,x15,5
+ 988:	|  |  |  |  |  |  |                 |  |  |  |  |     |         017f4f13          	xori	x30,x30,23
+ 98c:	|  |  |  |  |  |  |                 |  |  |  |  |     |         0387c793          	xori	x15,x15,56
+ 990:	|  |  |  |  |  |  |                 |  +--|--|--|-----|-------- f11ff06f          	jal	x0,8a0 <Path_Planner_Dec.c.ffbb1235+0x60d>
+ 994:	|  |  |  |  |  |  |                 |  |  |  \--|--/--|-------X 04038663          	beq	x7,x0,9e0 <Path_Planner_Dec.c.ffbb1235+0x74d>
+ 998:	|  |  |  |  |  |  |                 |  |  |     |  |  |  /----- 02028463          	beq	x5,x0,9c0 <Path_Planner_Dec.c.ffbb1235+0x72d>
+ 99c:	|  |  |  |  |  |  |                 |  |  |     |  |  |  |      0077f293          	andi	x5,x15,7
+ 9a0:	|  |  |  |  |  |  |                 |  |  |     |  |  |  |  /-- 000f8a63          	beq	x31,x0,9b4 <Path_Planner_Dec.c.ffbb1235+0x721>
+ 9a4:	|  |  |  |  |  |  |                 |  |  |     |  |  |  |  |   0087f793          	andi	x15,x15,8
+ 9a8:	|  |  |  |  |  |  |                 |  |  |     |  |  |  |  |   00f7cf13          	xori	x30,x15,15
+ 9ac:	|  |  |  |  |  |  |                 |  |  |     |  |  |  |  |   0262c793          	xori	x15,x5,38
+ 9b0:	|  |  |  |  |  |  |                 |  +--|-----|--|--|--|--|-- ef1ff06f          	jal	x0,8a0 <Path_Planner_Dec.c.ffbb1235+0x60d>
+ 9b4:	|  |  |  |  |  |  |                 |  |  |     |  |  |  |  \-> 0092cf13          	xori	x30,x5,9
+ 9b8:	|  |  |  |  |  |  |                 |  |  |     |  |  |  |      03a7f793          	andi	x15,x15,58
+ 9bc:	|  |  |  |  |  |  |                 |  |  |     |  |  \--|----- fbdff06f          	jal	x0,978 <Path_Planner_Dec.c.ffbb1235+0x6e5>
+ 9c0:	|  |  |  |  |  |  |                 |  |  |     |  |     \--/-X 000f8a63          	beq	x31,x0,9d4 <Path_Planner_Dec.c.ffbb1235+0x741>
+ 9c4:	|  |  |  |  |  |  |                 |  |  |     |  |        |   00f7ff13          	andi	x30,x15,15
+ 9c8:	|  |  |  |  |  |  |                 |  |  |     |  |        |   007f4f13          	xori	x30,x30,7
+ 9cc:	|  |  |  |  |  |  |                 |  |  |     |  |        |   01e7f793          	andi	x15,x15,30
+ 9d0:	|  |  |  |  |  |  |                 |  |  |     \--|--------|-- f61ff06f          	jal	x0,930 <Path_Planner_Dec.c.ffbb1235+0x69d>
+ 9d4:	|  |  |  |  |  |  |                 |  |  |        |        \-> 00b7ff13          	andi	x30,x15,11
+ 9d8:	|  |  |  |  |  |  |                 |  |  |        |            00c7f793          	andi	x15,x15,12
+ 9dc:	|  |  |  |  |  |  |                 |  +--|--------|----------- ec5ff06f          	jal	x0,8a0 <Path_Planner_Dec.c.ffbb1235+0x60d>
+ 9e0:	|  |  |  |  |  |  |                 |  |  |        \-----/----X 02028663          	beq	x5,x0,a0c <Path_Planner_Dec.c.ffbb1235+0x779>
+ 9e4:	|  |  |  |  |  |  |                 |  |  |              |  /-- 000f8c63          	beq	x31,x0,9fc <Path_Planner_Dec.c.ffbb1235+0x769>
+ 9e8:	|  |  |  |  |  |  |                 |  |  |              |  |   0047ff13          	andi	x30,x15,4
+ 9ec:	|  |  |  |  |  |  |                 |  |  |              |  |   0097f793          	andi	x15,x15,9
+ 9f0:	|  |  |  |  |  |  |                 |  |  |              |  |   001f4f13          	xori	x30,x30,1
+ 9f4:	|  |  |  |  |  |  |                 |  |  |              |  |   01f7c793          	xori	x15,x15,31
+ 9f8:	|  |  |  |  |  |  |                 |  +--|--------------|--|-- ea9ff06f          	jal	x0,8a0 <Path_Planner_Dec.c.ffbb1235+0x60d>
+ 9fc:	|  |  |  |  |  |  |                 |  |  |              |  \-> 0067ff13          	andi	x30,x15,6
+ a00:	|  |  |  |  |  |  |                 |  |  |              |      00ef4f13          	xori	x30,x30,14
+ a04:	|  |  |  |  |  |  |                 |  |  |              |      03e7f793          	andi	x15,x15,62
+ a08:	|  |  |  |  |  |  |                 |  |  \--------------|----- efdff06f          	jal	x0,904 <Path_Planner_Dec.c.ffbb1235+0x671>
+ a0c:	|  |  |  |  |  |  |                 |  |                 \--/-X 020f8263          	beq	x31,x0,a30 <Path_Planner_Dec.c.ffbb1235+0x79d>
+ a10:	|  |  |  |  |  |  |                 |  |                    |   0027ff13          	andi	x30,x15,2
+ a14:	|  |  |  |  |  |  |                 |  |                    |   01e7f793          	andi	x15,x15,30
+ a18:	|  |  |  |  |  |  |                 |  |                    |   004f4f13          	xori	x30,x30,4
+ a1c:	|  |  |  |  |  |  |                 |  |                    |   03a7c793          	xori	x15,x15,58
+ a20:	|  |  |  |  |  |  |                 |  +--------------------|-- e81ff06f          	jal	x0,8a0 <Path_Planner_Dec.c.ffbb1235+0x60d>
+ a24:	|  |  |  |  |  |  |                 \--|--------------------|-> 07400793          	addi	x15,x0,116
+ a28:	|  |  |  |  |  |  |                    |                    |   00100f13          	addi	x30,x0,1
+ a2c:	|  |  |  |  |  |  |                    +--------------------|-- e75ff06f          	jal	x0,8a0 <Path_Planner_Dec.c.ffbb1235+0x60d>
+ a30:	|  |  |  |  |  |  |                    |                    \-> 00050f13          	addi	x30,x10,0
+ a34:	|  |  |  |  |  |  |                    |                        01000793          	addi	x15,x0,16
+ a38:	|  |  |  |  |  |  |                    \----------------------- e69ff06f          	jal	x0,8a0 <Path_Planner_Dec.c.ffbb1235+0x60d>
+     ###             path[++front] = path[++back];
+ a3c:	|  |  |  |  |  |  \-------------------------------------------> 41078733          	sub	x14,x15,x16
+ a40:	|  |  |  |  |  |                                                01170733          	add	x14,x14,x17
+ a44:	|  |  |  |  |  |                                                00074703          	lbu	x14,0(x14)
+ a48:	|  |  |  |  |  |                                                00e78023          	sb	x14,0(x15)
+ a4c:	|  |  |  |  \--|----------------------------------------------- 999ff06f          	jal	x0,3e4 <Path_Planner_Dec.c.ffbb1235+0x151>
+     ###         u = OTHER_END(v);                             /* cross the left-out line */
+ a50:	|  |  |  |     \----------------------------------------------> 03c6c813          	xori	x16,x13,60
+ a54:	|  |  |  |                                                  /-- 00de6463          	bltu	x28,x13,a5c <Path_Planner_Dec.c.ffbb1235+0x7c9>
+ a58:	|  |  |  |                                                  |   0056c813          	xori	x16,x13,5
+     ###     v = (best_route == 0) ? path[SLOT_GOAL] : LINE_END(best_route - 1);
+ a5c:	|  |  |  |                                                  \-> 00078693          	addi	x13,x15,0
+ a60:	\--|--|--|----------------------------------------------------- 929ff06f          	jal	x0,388 <Path_Planner_Dec.c.ffbb1235+0xf5>
+     ###         message[0] = (d_hi >> 16) & 0xFF;          /* bytes 1..5: the message */
+ a64:	   |  |  \----------------------------------------------------> 0105d513          	srli	x10,x11,0x10
+     ###         message[1] = (d_hi >> 8) & 0xFF;
+ a68:	   |  |                                                         0085d693          	srli	x13,x11,0x8
+     ###         message[2] = d_hi & 0xFF;
+ a6c:	   |  |                                                         0ff5f893          	andi	x17,x11,255
+     ###         message[4] = (d_lo >> 16) & 0xFF;
+ a70:	   |  |                                                         01065713          	srli	x14,x12,0x10
+     ###         if ((d_hi >> 24) == 0) {                   /* done flag (byte 0) is 0: the trip goes on */
+ a74:	   |  |                                                         0185d593          	srli	x11,x11,0x18
+     ###         message[0] = (d_hi >> 16) & 0xFF;          /* bytes 1..5: the message */
+ a78:	   |  |                                                         0ff57513          	andi	x10,x10,255
+     ###         message[1] = (d_hi >> 8) & 0xFF;
+ a7c:	   |  |                                                         0ff6f693          	andi	x13,x13,255
+     ###         message[3] = d_lo >> 24;
+ a80:	   |  |                                                         01865813          	srli	x16,x12,0x18
+     ###         message[4] = (d_lo >> 16) & 0xFF;
+ a84:	   |  |                                                         0ff77713          	andi	x14,x14,255
+     ###         if ((d_hi >> 24) == 0) {                   /* done flag (byte 0) is 0: the trip goes on */
+ a88:	   |  |                                                     /-- 02059063          	bne	x11,x0,aa8 <Path_Planner_Dec.c.ffbb1235+0x815>
+     ###             IS_ENCRYPTED = 0;                      /* next move: a plain one,     */
+ a8c:	   |  |                                                     |   020007b7          	lui	x15,0x2000
+ a90:	   |  |                                                     |   00078423          	sb	x0,8(x15) # 2000008 <__bss_end+0x8>
+     ###             CURRENT_NODE = d_lo & 0xFF;            /* from the drop node          */
+ a94:	   |  |                                                     |   0ff67593          	andi	x11,x12,255
+     ###             NEXT_NODE    = (d_lo >> 8) & 0xFF;     /* to byte 6, the next pick-up */
+ a98:	   |  |                                                     |   00865613          	srli	x12,x12,0x8
+     ###             CURRENT_NODE = d_lo & 0xFF;            /* from the drop node          */
+ a9c:	   |  |                                                     |   00b786a3          	sb	x11,13(x15)
+     ###             NEXT_NODE    = (d_lo >> 8) & 0xFF;     /* to byte 6, the next pick-up */
+ aa0:	   |  |                                                     |   0ff67613          	andi	x12,x12,255
+ aa4:	   |  |                                                     |   00c78623          	sb	x12,12(x15)
+     ###         MESSAGE_0 = message[0];
+ aa8:	   |  |                                                     \-> 020007b7          	lui	x15,0x2000
+ aac:	   |  |                                                         00a78823          	sb	x10,16(x15) # 2000010 <__bss_end+0x10>
+     ###         MESSAGE_1 = message[1];
+ ab0:	   |  |                                                         00d788a3          	sb	x13,17(x15)
+     ###         MESSAGE_2 = message[2];
+ ab4:	   |  |                                                         01178923          	sb	x17,18(x15)
+     ###         MESSAGE_3 = message[3];
+ ab8:	   |  |                                                         010789a3          	sb	x16,19(x15)
+     ###         MESSAGE_4 = message[4];
+ abc:	   |  |                                                         00e78a23          	sb	x14,20(x15)
+ ac0:	   |  \-------------------------------------------------------- 941ff06f          	jal	x0,400 <Path_Planner_Dec.c.ffbb1235+0x16d>
+     ###         NODE_POINT = path_planned[i];
+ ac4:	   |                                                        /-> 00810693          	addi	x13,x2,8
+ ac8:	   |                                                        |   00f686b3          	add	x13,x13,x15
+ acc:	   |                                                        |   0006c683          	lbu	x13,0(x13)
+     ###     for (int i = 0; i < idx; ++i) {
+ ad0:	   |                                                        |   00178793          	addi	x15,x15,1
+     ###         NODE_POINT = path_planned[i];
+ ad4:	   |                                                        |   00d70c23          	sb	x13,24(x14)
+     ###     for (int i = 0; i < idx; ++i) {
+ ad8:	   \--------------------------------------------------------\-X fff7c6e3          	blt	x15,x31,ac4 <Path_Planner_Dec.c.ffbb1235+0x831>
+     ###     }
+     ###     // Path Planning Computation Done Flag
+     ###     CPU_DONE = 1;
+ adc:	                                                                020007b7          	lui	x15,0x2000
+ ae0:	                                                                00100713          	addi	x14,x0,1
+ ae4:	                                                                00e78e23          	sb	x14,28(x15) # 200001c <__bss_end+0x1c>
+     ###         }
+     ### 
+     ###     #endif
+     ### 
+     ###     return 0;
+ ae8:	                                                                00000513          	addi	x10,x0,0
+ aec:	                                                                03010113          	addi	x2,x2,48
+ af0:	                                                                00008067          	jalr	x0,0(x1)
+
+00000af4 <_set_tls>:
+ af4:	00050213          	addi	x4,x10,0
+ af8:	00008067          	jalr	x0,0(x1)
+
+00000afc <memcpy>:
+ afc:	       00050313          	addi	x6,x10,0
+ b00:	/----- 00060e63          	beq	x12,x0,b1c <memcpy+0x20>
+ b04:	|  /-> 00058383          	lb	x7,0(x11)
+ b08:	|  |   00730023          	sb	x7,0(x6)
+ b0c:	|  |   fff60613          	addi	x12,x12,-1
+ b10:	|  |   00130313          	addi	x6,x6,1
+ b14:	|  |   00158593          	addi	x11,x11,1
+ b18:	|  \-- fe0616e3          	bne	x12,x0,b04 <memcpy+0x8>
+ b1c:	\----> 00008067          	jalr	x0,0(x1)
+
+00000b20 <memset>:
+ b20:	       00050313          	addi	x6,x10,0
+ b24:	/----- 00060a63          	beq	x12,x0,b38 <memset+0x18>
+ b28:	|  /-> 00b30023          	sb	x11,0(x6)
+ b2c:	|  |   fff60613          	addi	x12,x12,-1
+ b30:	|  |   00130313          	addi	x6,x6,1
+ b34:	|  \-- fe061ae3          	bne	x12,x0,b28 <memset+0x8>
+ b38:	\----> 00008067          	jalr	x0,0(x1)
+
+00000b3c <__text_end>:
+ b3c:	0000                	c.unimp
+	...

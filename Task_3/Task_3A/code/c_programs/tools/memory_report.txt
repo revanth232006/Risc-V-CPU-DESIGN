@@ -1,0 +1,390 @@
+MEMORY REPORT: Path_Planner_Dec.c
+made by memory_report.py on 2026-11-06 20:17
+
+How this was measured
+  Path_Planner_Dec.c was built with the generatehex.sh flags (rv32i, -Os, -flto;
+  4,096 bytes of instruction memory, 512 bytes of data memory with the stack in
+  the top 184). So was a bare copy with both editable blocks emptied.
+  Both ran 1,296 plain moves (every start and goal, including start = goal) and
+  240 encrypted moves. Every data-memory byte they read or wrote was recorded,
+  with the instruction that did it, and the debug info traced each instruction back to
+  its line in Path_Planner_Dec.c.
+
+  Outputs checked: all 1,536 runs were correct.
+
+How to read it
+  included  part of data memory used: the bare boilerplate never touches this byte
+  excluded  not part of it: the bare boilerplate touches this byte too
+  [k]       element k of an array
+  +k        byte k of an item, counted from its first byte
+
+============================================================================================
+SUMMARY
+============================================================================================
+Data memory used: 23 bytes
+
+  Included
+    bytes  item                 where                         used by
+       13  path_planned[0..12]  stack 0x020001d8..0x020001e4  plan(): set-up, step 1, step 2, step 3; main: boilerplate
+        4  ENCRYPTED_HI         input 0x02000000..0x02000003  main: added code
+        4  ENCRYPTED_LO         input 0x02000004..0x02000007  main: added code
+        1  NEXT_NODE            input 0x0200000c              main: added code
+        1  NODE_POINT *         output 0x02000018             main: boilerplate
+    * touched only by boilerplate code that the bare boilerplate never runs
+      (the output loop writes NODE_POINT only when idx > 0)
+
+  Excluded (the bare boilerplate touches these too)
+    bytes  item          where              used by
+        1  IS_ENCRYPTED  input 0x02000008   main: boilerplate, added code
+        1  CURRENT_NODE  input 0x0200000d   main: boilerplate, added code
+        1  MESSAGE_0     output 0x02000010  main: boilerplate
+        1  MESSAGE_1     output 0x02000011  main: boilerplate
+        1  MESSAGE_2     output 0x02000012  main: boilerplate
+        1  MESSAGE_3     output 0x02000013  main: boilerplate
+        1  MESSAGE_4     output 0x02000014  main: boilerplate
+        1  CPU_DONE      output 0x0200001c  main: boilerplate
+
+Instruction memory used: 2,880 of 4,096 bytes (70%), 1,216 free (not scored, but it must fit)
+    bytes  part
+     1220  plan(): step 3
+      696  plan(): step 1
+      448  decrypt()
+      120  main: added code
+      116  plan(): step 2
+      108  main: boilerplate
+       92  constants or padding
+       36  library (memcpy)
+       28  library (memset)
+        8  plan(): set-up
+        8  library (_set_tls)
+
+Stack used: 48 of 184 bytes (at its deepest)
+
+============================================================================================
+1. DATA MEMORY IN DETAIL
+============================================================================================
+1a. Every item, with the code lines that read and write it
+
+  ENCRYPTED_HI  |  4 bytes  |  input 0x02000000..0x02000003  |  included  |  encrypted runs
+    read by
+      main: added code  line 568  Block d = decrypt(ENCRYPTED_HI, ENCRYPTED_LO);
+
+  ENCRYPTED_LO  |  4 bytes  |  input 0x02000004..0x02000007  |  included  |  encrypted runs
+    read by
+      main: added code  line 568  Block d = decrypt(ENCRYPTED_HI, ENCRYPTED_LO);
+
+  NEXT_NODE  |  1 byte  |  input 0x0200000c  |  included  |  plain + encrypted runs
+    written by
+      main: added code  line 589  NEXT_NODE    = (d_lo >> 8) & 0xFF;     /* to byte 6, the next...
+    read by
+      main: added code  line 573  end_point = NEXT_NODE;
+
+  NODE_POINT  |  1 byte  |  output 0x02000018  |  included  |  plain + encrypted runs
+    written by
+      main: boilerplate  line 605  NODE_POINT = path_planned[i];
+
+  path_planned[0..12]  |  13 bytes  |  stack 0x020001d8..0x020001e4  |  included  |  plain + encrypted runs
+    names in the code: path_planned, path
+    written by
+      plan(): set-up  line 423  path[SLOT_START] = start;
+      plan(): set-up  line 424  path[SLOT_GOAL]  = goal;
+      plan(): step 1  line 443  path[piece] = DEPTH_OF(x);
+      plan(): step 3  line 474  if (IS_LOOKED_UP(x)) path[front++] = NODE_OF(x);
+      plan(): step 3  line 478  if (IS_LOOKED_UP(y)) path[back--] = NODE_OF(y);
+      plan(): step 3  line 483  path[front] = NODE_OF(x);                     /* the meeting ...
+      plan(): step 3  line 485  path[++front] = path[++back];
+    read by
+      plan(): step 1     line 430  u = (piece <= 4) ? path[SLOT_START] : LINE_END(piece - 5);
+      plan(): step 1     line 431  v = (piece >= 1 && piece <= 4) ? LINE_END(piece - 1) : path[S...
+      plan(): step 2     line 449  best_score = SCORE_BASE - TWICE(path[0]);
+      plan(): step 2     line 451  score = SCORE_BASE + LINE_PART(route) - TWICE(path[route] + p...
+      plan(): step 3     line 465  u = path[SLOT_START];
+      plan(): step 3     line 466  v = (best_route == 0) ? path[SLOT_GOAL] : LINE_END(best_route...
+      plan(): step 3     line 469  back = (v == path[SLOT_GOAL]) ? 12 : 11;
+      plan(): step 3     line 484  while (path[front] != v)                      /* move the goa...
+      plan(): step 3     line 485  path[++front] = path[++back];
+      plan(): step 3     line 488  if (v == path[SLOT_GOAL]) return count;       /* that was the...
+      main: boilerplate  line 605  NODE_POINT = path_planned[i];
+
+  IS_ENCRYPTED  |  1 byte  |  input 0x02000008  |  excluded  |  plain + encrypted runs
+    written by
+      main: added code  line 587  IS_ENCRYPTED = 0;                      /* next move: a plain ...
+    read by
+      main: boilerplate  line 550  uint8_t is_encrypted = IS_ENCRYPTED;
+
+  CURRENT_NODE  |  1 byte  |  input 0x0200000d  |  excluded  |  plain + encrypted runs
+    written by
+      main: added code  line 588  CURRENT_NODE = d_lo & 0xFF;            /* from the drop node ...
+    read by
+      main: boilerplate  line 560  uint8_t start_point = CURRENT_NODE;   // where the bot is
+      main: added code   line 578  idx = plan(CURRENT_NODE, end_point, path_planned);
+
+  MESSAGE_0  |  1 byte  |  output 0x02000010  |  excluded  |  encrypted runs
+    written by
+      main: boilerplate  line 597  MESSAGE_0 = message[0];
+
+  MESSAGE_1  |  1 byte  |  output 0x02000011  |  excluded  |  encrypted runs
+    written by
+      main: boilerplate  line 598  MESSAGE_1 = message[1];
+
+  MESSAGE_2  |  1 byte  |  output 0x02000012  |  excluded  |  encrypted runs
+    written by
+      main: boilerplate  line 599  MESSAGE_2 = message[2];
+
+  MESSAGE_3  |  1 byte  |  output 0x02000013  |  excluded  |  encrypted runs
+    written by
+      main: boilerplate  line 600  MESSAGE_3 = message[3];
+
+  MESSAGE_4  |  1 byte  |  output 0x02000014  |  excluded  |  encrypted runs
+    written by
+      main: boilerplate  line 601  MESSAGE_4 = message[4];
+
+  CPU_DONE  |  1 byte  |  output 0x0200001c  |  excluded  |  plain + encrypted runs
+    written by
+      main: boilerplate  line 608  CPU_DONE = 1;
+
+1b. Byte by byte
+
+  address     item                          runs               written by lines         read by lines
+  0x02000000  ENCRYPTED_HI  +0    included  encrypted          -                        568
+  0x02000001  ENCRYPTED_HI  +1    included  encrypted          -                        568
+  0x02000002  ENCRYPTED_HI  +2    included  encrypted          -                        568
+  0x02000003  ENCRYPTED_HI  +3    included  encrypted          -                        568
+  0x02000004  ENCRYPTED_LO  +0    included  encrypted          -                        568
+  0x02000005  ENCRYPTED_LO  +1    included  encrypted          -                        568
+  0x02000006  ENCRYPTED_LO  +2    included  encrypted          -                        568
+  0x02000007  ENCRYPTED_LO  +3    included  encrypted          -                        568
+  0x02000008  IS_ENCRYPTED        excluded  plain + encrypted  587                      550
+  0x0200000c  NEXT_NODE           included  plain + encrypted  589                      573
+  0x0200000d  CURRENT_NODE        excluded  plain + encrypted  588                      560, 578
+  0x02000010  MESSAGE_0           excluded  encrypted          597                      -
+  0x02000011  MESSAGE_1           excluded  encrypted          598                      -
+  0x02000012  MESSAGE_2           excluded  encrypted          599                      -
+  0x02000013  MESSAGE_3           excluded  encrypted          600                      -
+  0x02000014  MESSAGE_4           excluded  encrypted          601                      -
+  0x02000018  NODE_POINT          included  plain + encrypted  605                      -
+  0x0200001c  CPU_DONE            excluded  plain + encrypted  608                      -
+  0x020001d8  path_planned  [0]   included  plain + encrypted  443, 474, 483            449, 484, 605
+  0x020001d9  path_planned  [1]   included  plain + encrypted  443, 474, 483, 485       451, 484, 605
+  0x020001da  path_planned  [2]   included  plain + encrypted  443, 474, 483, 485       451, 484, 605
+  0x020001db  path_planned  [3]   included  plain + encrypted  443, 474, 483, 485       451, 484, 605
+  0x020001dc  path_planned  [4]   included  plain + encrypted  443, 474, 483, 485       451, 484, 605
+  0x020001dd  path_planned  [5]   included  plain + encrypted  443, 474, 483, 485       451, 484, 605
+  0x020001de  path_planned  [6]   included  plain + encrypted  443, 474, 478, 483, 485  451, 484, 485, 605
+  0x020001df  path_planned  [7]   included  plain + encrypted  443, 474, 478, 483, 485  451, 484, 485, 605
+  0x020001e0  path_planned  [8]   included  plain + encrypted  443, 474, 478, 483, 485  451, 484, 485, 605
+  0x020001e1  path_planned  [9]   included  plain + encrypted  423, 478, 483, 485       430, 465, 484, 485, 605
+  0x020001e2  path_planned  [10]  included  plain + encrypted  478, 483, 485            484, 485, 605
+  0x020001e3  path_planned  [11]  included  plain + encrypted  478, 485                 484, 485, 605
+  0x020001e4  path_planned  [12]  included  plain + encrypted  424, 478, 485            431, 466, 469, 484, 485, 488, 605
+
+1c. By code line: which bytes each line reads and writes
+
+  line 423  (plan(): set-up)  path[SLOT_START] = start;
+      writes path_planned[9]
+  line 424  (plan(): set-up)  path[SLOT_GOAL]  = goal;
+      writes path_planned[12]
+  line 430  (plan(): step 1)  u = (piece <= 4) ? path[SLOT_START] : LINE_END(piece - 5);
+      reads  path_planned[9]
+  line 431  (plan(): step 1)  v = (piece >= 1 && piece <= 4) ? LINE_END(piece - 1) : path[SLOT_GO...
+      reads  path_planned[12]
+  line 443  (plan(): step 1)  path[piece] = DEPTH_OF(x);
+      writes path_planned[0..8]
+  line 449  (plan(): step 2)  best_score = SCORE_BASE - TWICE(path[0]);
+      reads  path_planned[0]
+  line 451  (plan(): step 2)  score = SCORE_BASE + LINE_PART(route) - TWICE(path[route] + path[5 ...
+      reads  path_planned[1..8]
+  line 465  (plan(): step 3)  u = path[SLOT_START];
+      reads  path_planned[9]
+  line 466  (plan(): step 3)  v = (best_route == 0) ? path[SLOT_GOAL] : LINE_END(best_route - 1);
+      reads  path_planned[12]
+  line 469  (plan(): step 3)  back = (v == path[SLOT_GOAL]) ? 12 : 11;
+      reads  path_planned[12]
+  line 474  (plan(): step 3)  if (IS_LOOKED_UP(x)) path[front++] = NODE_OF(x);
+      writes path_planned[0..8]
+  line 478  (plan(): step 3)  if (IS_LOOKED_UP(y)) path[back--] = NODE_OF(y);
+      writes path_planned[6..12]
+  line 483  (plan(): step 3)  path[front] = NODE_OF(x);                     /* the meeting point */
+      writes path_planned[0..10]
+  line 484  (plan(): step 3)  while (path[front] != v)                      /* move the goal side...
+      reads  path_planned[0..12]
+  line 485  (plan(): step 3)  path[++front] = path[++back];
+      writes path_planned[1..12]
+      reads  path_planned[6..12]
+  line 488  (plan(): step 3)  if (v == path[SLOT_GOAL]) return count;       /* that was the last ...
+      reads  path_planned[12]
+  line 550  (main: boilerplate)  uint8_t is_encrypted = IS_ENCRYPTED;
+      reads  IS_ENCRYPTED
+  line 560  (main: boilerplate)  uint8_t start_point = CURRENT_NODE;   // where the bot is
+      reads  CURRENT_NODE
+  line 568  (main: added code)  Block d = decrypt(ENCRYPTED_HI, ENCRYPTED_LO);
+      reads  ENCRYPTED_HI; ENCRYPTED_LO
+  line 573  (main: added code)  end_point = NEXT_NODE;
+      reads  NEXT_NODE
+  line 578  (main: added code)  idx = plan(CURRENT_NODE, end_point, path_planned);
+      reads  CURRENT_NODE
+  line 587  (main: added code)  IS_ENCRYPTED = 0;                      /* next move: a plain one,  ...
+      writes IS_ENCRYPTED
+  line 588  (main: added code)  CURRENT_NODE = d_lo & 0xFF;            /* from the drop node       ...
+      writes CURRENT_NODE
+  line 589  (main: added code)  NEXT_NODE    = (d_lo >> 8) & 0xFF;     /* to byte 6, the next pick-...
+      writes NEXT_NODE
+  line 597  (main: boilerplate)  MESSAGE_0 = message[0];
+      writes MESSAGE_0
+  line 598  (main: boilerplate)  MESSAGE_1 = message[1];
+      writes MESSAGE_1
+  line 599  (main: boilerplate)  MESSAGE_2 = message[2];
+      writes MESSAGE_2
+  line 600  (main: boilerplate)  MESSAGE_3 = message[3];
+      writes MESSAGE_3
+  line 601  (main: boilerplate)  MESSAGE_4 = message[4];
+      writes MESSAGE_4
+  line 605  (main: boilerplate)  NODE_POINT = path_planned[i];
+      writes NODE_POINT
+      reads  path_planned[0..12]
+  line 608  (main: boilerplate)  CPU_DONE = 1;
+      writes CPU_DONE
+
+============================================================================================
+2. INSTRUCTION MEMORY IN DETAIL
+============================================================================================
+  2,880 bytes are loaded into instruction memory ('size' reports text 2,880, data 0).
+  2,836 of them ran at least once in these tests.
+
+2a. By part of the program
+  The compiler mixes instructions from neighbouring lines, and pastes plan() and decrypt()
+  into main, so the debug info is the only way to split the bytes. Treat the split as
+  approximate; the total is exact.
+
+    bytes   ran  part
+      448   448  decrypt()
+        8     8  plan(): set-up
+      696   696  plan(): step 1
+      116   116  plan(): step 2
+     1220  1220  plan(): step 3
+      108   108  main: boilerplate
+      120   120  main: added code
+       92    88  constants or padding
+        8     8  library (_set_tls)
+       36    12  library (memcpy)
+       28    12  library (memset)
+     2880  2836  total
+
+2b. By function (from the symbol table)
+
+    address  bytes   ran  function  what it is
+    0x0058    2716  2716  main      Path_Planner_Dec.c; decrypt(), plan() inlined into it
+    0x0af4       8     8  _set_tls  library (_set_tls)
+    0x0afc      36    12  memcpy    library (memcpy)
+    0x0b20      28    12  memset    library (memset)
+
+2c. Instruction bytes per line of Path_Planner_Dec.c
+
+  decrypt()
+    line  229    16 bytes  uint32_t key_hi = PRESENT_KEY_HI, key_mid = PRESENT_KEY_MID;
+    line  230     8 bytes  uint16_t key_lo = PRESENT_KEY_LO;    /* 16 bits: a store ...
+    line  236    16 bytes  for (round = 1; round <= 31; round++) {
+    line  237    20 bytes  new_hi  = (key_hi >> 19) | ((uint32_t) key_lo << 13) | (k...
+    line  238    12 bytes  key_lo  = key_mid >> 3;                                  ...
+    line  239    12 bytes  key_mid = (key_mid >> 19) | (key_hi << 13);              ...
+    line  240    56 bytes  key_hi  = SET_DIGIT(new_hi, 28, SBOX(new_hi >> 28));
+    line  241     8 bytes  key_mid ^= round >> 1;               /* step bits 4..1 go...
+    line  242    16 bytes  key_lo  ^= (round & 1u) << 15;       /* step bit 0 goes t...
+    line  246     4 bytes  s_hi = c_hi ^ key_hi;
+    line  247     8 bytes  s_lo = c_lo ^ key_mid;
+    line  251     8 bytes  for (round = 31; round >= 1; round--) {
+    line  256     4 bytes  o_hi = 0;
+    line  257     4 bytes  o_lo = 0;
+    line  258     4 bytes  i = 16;
+    line  260    12 bytes  i--;                                      /* digit i: 15,...
+    line  261    56 bytes  digit = BIT(s_lo, i) | (BIT(s_lo, i + 16) << 1) | (BIT(s_...
+    line  262    12 bytes  o_hi = (o_hi << 4) | (o_lo >> 28);
+    line  263    52 bytes  o_lo = (o_lo << 4) | SBOX_INV(digit);
+    line  264     4 bytes  } while (i != 0);
+    line  267     8 bytes  key_mid ^= round >> 1;
+    line  268    16 bytes  key_lo  ^= (round & 1u) << 15;
+    line  269    40 bytes  key_hi   = SET_DIGIT(key_hi, 28, SBOX_INV(key_hi >> 28));
+    line  270    12 bytes  new_hi   = (key_hi << 19) | (key_mid >> 13);             ...
+    line  271    20 bytes  key_mid  = (key_mid << 19) | ((uint32_t) key_lo << 3) | (...
+    line  272    12 bytes  key_lo   = key_hi >> 13;
+    line  276     4 bytes  s_hi = o_hi ^ key_hi;
+    line  277     4 bytes  s_lo = o_lo ^ key_mid;
+  plan(): set-up
+    line  423     4 bytes  path[SLOT_START] = start;
+    line  424     4 bytes  path[SLOT_GOAL]  = goal;
+  plan(): step 1
+    line  429    16 bytes  for (piece = 0; piece <= 8; piece++) {
+    line  430    60 bytes  u = (piece <= 4) ? path[SLOT_START] : LINE_END(piece - 5);
+    line  431    64 bytes  v = (piece >= 1 && piece <= 4) ? LINE_END(piece - 1) : pa...
+    line  432    20 bytes  x = NOT_LOOKED_UP(u, 62);
+    line  433    20 bytes  y = NOT_LOOKED_UP(v, 63);
+    line  434    12 bytes  while (NODE_OF(x) != NODE_OF(y)) {
+    line  435    20 bytes  if (DEPTH_OF(x) < DEPTH_OF(y)) {      /* keep the deeper ...
+    line  437     4 bytes  x = y;
+    line  440     8 bytes  n = PARENT_OF(x);                     /* ... and move it ...
+    line  441   460 bytes  LOOKUP(n, x);
+    line  443    12 bytes  path[piece] = DEPTH_OF(x);
+  plan(): step 2
+    line  448     4 bytes  best_route = 0;
+    line  449    16 bytes  best_score = SCORE_BASE - TWICE(path[0]);
+    line  450    16 bytes  for (route = 1; route <= 4; route++) {
+    line  451    68 bytes  score = SCORE_BASE + LINE_PART(route) - TWICE(path[route]...
+    line  452    12 bytes  if (score < best_score) {         /* a tie keeps the lowe...
+  plan(): step 3
+    line  465     4 bytes  u = path[SLOT_START];
+    line  466    64 bytes  v = (best_route == 0) ? path[SLOT_GOAL] : LINE_END(best_r...
+    line  468     4 bytes  front = count;
+    line  469    16 bytes  back = (v == path[SLOT_GOAL]) ? 12 : 11;
+    line  470    20 bytes  x = NOT_LOOKED_UP(u, 62);
+    line  471    20 bytes  y = NOT_LOOKED_UP(v, 63);
+    line  472    12 bytes  while (NODE_OF(x) != NODE_OF(y)) {
+    line  473    12 bytes  if (DEPTH_OF(x) >= DEPTH_OF(y)) {         /* x is deeper:...
+    line  474    28 bytes  if (IS_LOOKED_UP(x)) path[front++] = NODE_OF(x);
+    line  475     8 bytes  n = PARENT_OF(x);
+    line  476   460 bytes  LOOKUP(n, x);
+    line  478    28 bytes  if (IS_LOOKED_UP(y)) path[back--] = NODE_OF(y);
+    line  479     8 bytes  n = PARENT_OF(y);
+    line  480   460 bytes  LOOKUP(n, y);
+    line  483    16 bytes  path[front] = NODE_OF(x);                     /* the meet...
+    line  484    12 bytes  while (path[front] != v)                      /* move the...
+    line  485    24 bytes  path[++front] = path[++back];
+    line  488     8 bytes  if (v == path[SLOT_GOAL]) return count;       /* that was...
+    line  489    16 bytes  u = OTHER_END(v);                             /* cross th...
+  main: boilerplate
+    line  497     4 bytes  int main(int argc, char const *argv[]) {
+    line  550    12 bytes  uint8_t is_encrypted = IS_ENCRYPTED;
+    line  560     4 bytes  uint8_t start_point = CURRENT_NODE;   // where the bot is
+  main: added code
+    line  565     8 bytes  uint32_t d_hi = 0, d_lo = 0;       /* the decrypted block...
+    line  567     4 bytes  if (is_encrypted) {
+    line  568     8 bytes  Block d = decrypt(ENCRYPTED_HI, ENCRYPTED_LO);
+    line  571     4 bytes  end_point = d_lo & 0xFF;       /* byte 7: the drop node */
+    line  573    16 bytes  end_point = NEXT_NODE;
+    line  578     8 bytes  idx = plan(CURRENT_NODE, end_point, path_planned);
+    line  580     4 bytes  if (is_encrypted) {
+    line  581     8 bytes  message[0] = (d_hi >> 16) & 0xFF;          /* bytes 1..5:...
+    line  582     8 bytes  message[1] = (d_hi >> 8) & 0xFF;
+    line  583     4 bytes  message[2] = d_hi & 0xFF;
+    line  584     4 bytes  message[3] = d_lo >> 24;
+    line  585     8 bytes  message[4] = (d_lo >> 16) & 0xFF;
+    line  586     8 bytes  if ((d_hi >> 24) == 0) {                   /* done flag (...
+    line  587     8 bytes  IS_ENCRYPTED = 0;                      /* next move: a pl...
+    line  588     8 bytes  CURRENT_NODE = d_lo & 0xFF;            /* from the drop n...
+    line  589    12 bytes  NEXT_NODE    = (d_lo >> 8) & 0xFF;     /* to byte 6, the ...
+  main: boilerplate
+    line  597     8 bytes  MESSAGE_0 = message[0];
+    line  598     4 bytes  MESSAGE_1 = message[1];
+    line  599     4 bytes  MESSAGE_2 = message[2];
+    line  600     4 bytes  MESSAGE_3 = message[3];
+    line  601     8 bytes  MESSAGE_4 = message[4];
+    line  604    12 bytes  for (int i = 0; i < idx; ++i) {
+    line  605    24 bytes  NODE_POINT = path_planned[i];
+    line  608    12 bytes  CPU_DONE = 1;
+    line  637    12 bytes  }
+
+2d. Code that never ran in these tests
+
+    bytes  where
+       24  memcpy (library (memcpy))
+       16  memset (library (memset))
+
